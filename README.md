@@ -57,4 +57,3 @@ Start at [documentation index](docs/README.md), then read [PRD](docs/product/PRD
 - Current phase: **Phase 0 — product and risk foundation**.
 - Completed: research-backed planning documents and architecture proposals (see phase record).
 - Upcoming: Phase 1 foundation work, only after open audience, legal, backend, identity and moderation decisions are resolved.
-

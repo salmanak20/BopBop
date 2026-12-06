@@ -7,4 +7,3 @@
 | Guest-first, optional accounts; preserve eligible progress | Product requirement | [ADR-0002](ADR-0002-TARGET-AUDIENCE.md) |
 | Audience/store classification | Open | [ADR-0002](ADR-0002-TARGET-AUDIENCE.md) |
 | Backend/AI vendor | Open | [ADR-0004](ADR-0004-BACKEND-AND-AI.md) |
-

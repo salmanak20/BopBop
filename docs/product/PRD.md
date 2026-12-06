@@ -39,4 +39,3 @@ Activation to first completed round, invited-player join completion, round compl
 
 ## Expansion
 New games register metadata and capability requirements through a stable game-module contract; game code cannot bypass shared identity, room, safety, telemetry or accessibility services.
-

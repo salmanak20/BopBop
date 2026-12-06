@@ -24,4 +24,3 @@ Use a legible platform-compatible sans serif; expressive display face only for s
 
 ## Character and motion
 Parent mascot direction: an original buoyant round “laugh spark” creature with expressive brows, no borrowed silhouettes. Game mascots: Judge-a-Lot—playful gavel/court wig; Wrongos—wonky pencil/blob; Slang Clash—two equal, non-stereotyped expressive word-bubbles; Roast-a-Thing—cheeky toaster/object with no human likeness. Custom art only. Motion is short, purposeful, reduced-motion aware; haptics optional and adjustable; sound off by default or user controlled.
-
