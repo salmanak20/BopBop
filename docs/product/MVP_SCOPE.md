@@ -6,7 +6,8 @@
 - Guest-first access; optional account registration/linking with eligible progress migration.
 - Lightweight profile and progression, private invite rooms, scoreboard/results, user-initiated sharing, settings.
 - Family-friendly content rules, reports and moderation controls.
-- Android and iOS from a shared Flutter codebase.
+- Android initial release on Google Play from a Flutter/Dart shared codebase; worldwide availability intended subject to regional review and readiness. iOS is future scope using shared code where practical.
+- Mixed intended audience including children, teens and adults; Play Console age groups and content rating remain open and must be evidence-based.
 
 ## Explicit exclusions
 Public social feed, open direct messages, random/anonymous matchmaking, voice/video chat, contact-book upload, location tracking, ads, paid power-ups, user-downloadable executable games, public accounts/creator marketplace, and production monetization.
@@ -16,6 +17,7 @@ Public social feed, open direct messages, random/anonymous matchmaking, voice/vi
 - Account linking does not silently discard or overwrite eligible guest progress.
 - Room access is private, revocable and rate-limited; server validates phase and votes.
 - Result sharing requires an explicit user action and preview.
+- No unrestricted public messaging, profiles or public content feed; private profiles and rooms use safe defaults.
 - Unsafe content is blocked or held for review; report/block flows are reachable.
 - Roast images and outputs pass documented moderation gates; provider credentials remain server-side.
 - Accessibility, privacy, retention and deletion behaviors are specified before release.

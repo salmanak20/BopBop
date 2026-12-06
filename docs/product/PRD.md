@@ -4,7 +4,10 @@
 BopBop makes it easy for people with different ages, backgrounds and senses of humor to enjoy short shared comedy games. Many party games require setup, niche knowledge, or public posting. BopBop should make the first laugh quick, with guest access and private rooms.
 
 ## Audience and personas
-The intended product is intergenerational, but store age classification is undecided. Personas: (1) a solo player seeking a short laugh; (2) a host inviting family/friends; (3) a returning guest who wants progress preserved; (4) a parent evaluating safety and privacy. Do not infer generation or identity from age or profiling.
+Confirmed intended audience: mixed, including children, teenagers and adults. This describes product intent, not the Play Console age groups, an age rating, or legal classification. Select only the target age groups for whom the eventual product is genuinely designed, tested and compliant; do not assume every available age group applies. Personas: (1) a solo player seeking a short laugh; (2) a host inviting family/friends; (3) a returning guest who wants progress preserved; (4) a parent evaluating safety and privacy. Do not infer team generation or identity from age or profiling.
+
+## Platforms and release intent
+Google Play is the primary launch platform and Android is the initial release. Worldwide distribution is intended, subject to country availability, legal review, localization, support readiness and service coverage. iOS is a future platform using the shared Flutter codebase where practical.
 
 ## Goals
 - Reach a playable activity with low friction; guests can start without registration.

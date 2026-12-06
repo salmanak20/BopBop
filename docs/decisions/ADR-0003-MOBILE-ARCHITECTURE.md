@@ -1,3 +1,3 @@
 # ADR-0003: Mobile architecture direction
 
-**Status:** Accepted direction. Use Flutter/Dart with shared cross-platform code and feature modules behind stable contracts. **Consequences:** verify plugin/platform support, accessibility, release tooling and version policy in Phase 1; no Flutter project is created during Phase 0.
+**Status:** CONFIRMED direction. Use Flutter/Dart shared codebase; Android/Google Play is first release; iOS is future platform where practical. **Consequences:** verify Android release/signing/SDK policy and plugin support, accessibility, localization and version policy before implementation. No Flutter project is created during Phase 0.

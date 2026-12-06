@@ -14,3 +14,9 @@ Choose image → client strips metadata/resizes → explain object-only rules an
 
 ## Report/block
 Open content/user menu → report reason and optional context → immediate hide/block where applicable → acknowledge receipt → moderation queue and appeal/escalation process. Exact operational response targets remain to be set.
+
+## Child and family safety
+Child and adult participants use the same family-friendly game rules; avoid unnecessary personal-data prompts. Guests can play without profile publication. Onboarding, room join and any age screen must be designed after the audience/legal review; if ads are added in a later phase, a neutral age screen and Families-compliant ad behavior may be required for a mixed audience. MVP has no ads.
+
+## Worldwide first use
+Install from Play in an enabled country → select supported language (English-first at launch) → see localized privacy/support links and regional notices → choose guest → play. Do not present a language as supported unless content, moderation and support for it are ready.

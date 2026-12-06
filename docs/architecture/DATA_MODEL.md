@@ -12,4 +12,4 @@
 | Report | reporter ref, target ref, category, status | Restricted access; retention/legal hold policy required |
 | RoastJob | job id, consent, object reference, moderation state, provider request ref | Image bytes transient; short TTL and deletion verification |
 
-Never store raw provider secrets in app or client-readable database. Define deletion propagation, account/guest merge, backup expiry, region and legal basis before production.
+Never store raw provider secrets in app or client-readable database. Define deletion propagation, account/guest merge, backup expiry, region and legal basis before production. Target age group should not be persisted unless legally and operationally necessary; do not collect birthdate by default. Use age-screen result only as narrowly needed and avoid advertising identifiers for child users. Define processor and transfer inventory for worldwide availability.

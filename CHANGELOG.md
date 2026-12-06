@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here. This project has not released software.
 
+## [Unreleased]
+
+### Updated
+- Confirmed Google Play first, Android initial release, worldwide availability intended, mixed audience, and Flutter shared-codebase direction.
+- Added current Google Play policy review and Android-first release strategy; child-safety and jurisdiction risks remain open.
+
 ## [0.0.0] — 2026-12-06
 
 ### Added

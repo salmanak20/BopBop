@@ -10,8 +10,9 @@ Make shared laughter easy across generations through short, approachable games w
 
 ## Platforms and technology direction
 
-- Planned platforms: Android and iOS.
-- Proposed client: Flutter and Dart, shared app code with platform adapters.
+- First release: Android on Google Play, intended for worldwide availability.
+- Intended audience: mixed audience including children, teenagers and adults. Exact Play Console age groups and final content rating remain unresolved and must reflect the users the product is genuinely designed and tested for.
+- Proposed client: Flutter and Dart shared codebase; iOS is a future platform where practical.
 - Backend and AI provider: not selected; see [technology evaluation](docs/research/TECHNOLOGY_EVALUATION.md) and [AI evaluation](docs/research/AI_PROVIDER_EVALUATION.md).
 - SDK launchers are present on the inspected workstation. Exact versions could not be verified. No app setup, build, or test command is applicable yet.
 
@@ -51,6 +52,10 @@ No project setup, build, run or test commands are available because Phase 0 inte
 ## Documentation
 
 Start at [documentation index](docs/README.md), then read [PRD](docs/product/PRD.md), [MVP scope](docs/product/MVP_SCOPE.md), [brand guidelines](docs/product/BRAND_GUIDELINES.md), [policy research](docs/research/APP_STORE_POLICY_RESEARCH.md), [privacy inventory](docs/security/PRIVACY_DATA_INVENTORY.md), and [decisions log](docs/decisions/DECISIONS_LOG.md).
+
+## Release strategy
+
+Android-first staged release plan and Play Console prerequisites are in [release strategy](docs/research/RELEASE_STRATEGY.md). Worldwide availability is an intention, not a legal-compliance claim or an automatic all-country rollout.
 
 ## Phase status
 
