@@ -4,6 +4,15 @@ All notable project changes are recorded here. This project has not released sof
 
 ## [Unreleased]
 
+### Added
+- Flutter application shell, onboarding, home, game catalog placeholders, guest profile/settings, light/dark themes, reusable UI components, and widget tests.
+- Phase 1 implementation report and developer setup notes.
+
+### Limitations
+- Flutter CLI analysis/tests and Android APK build could not run because SDK cache access is blocked and Android SDK platform/build-tools are absent.
+
+## [Phase 0 strategy update]
+
 ### Updated
 - Confirmed Google Play first, Android initial release, worldwide availability intended, mixed audience, and Flutter shared-codebase direction.
 - Added current Google Play policy review and Android-first release strategy; child-safety and jurisdiction risks remain open.
