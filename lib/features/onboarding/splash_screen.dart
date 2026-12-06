@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../app/app_routes.dart';
 import '../../theme/app_spacing.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -14,10 +13,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted)
-        Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
-    });
   }
 
   @override

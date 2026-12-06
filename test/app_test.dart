@@ -1,4 +1,5 @@
 import 'package:bopbop/app/app_routes.dart';
+import 'package:bopbop/app/app_preferences.dart';
 import 'package:bopbop/app/bop_bop_app.dart';
 import 'package:bopbop/features/games/game_catalog_screen.dart';
 import 'package:bopbop/features/home/home_screen.dart';
@@ -10,8 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  Future<void> openHome(WidgetTester tester) async {
-    await tester.pumpWidget(const BopBopApp());
+  Future<void> openHome(
+    WidgetTester tester, [
+    FakePreferences? preferences,
+  ]) async {
+    await tester.pumpWidget(
+      BopBopApp(preferences: preferences ?? FakePreferences()),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Welcome to BopBop'), findsOneWidget);
     await tester.tap(find.text('Let’s play'));
@@ -21,13 +27,27 @@ void main() {
   testWidgets('startup shows splash then onboarding and opens home', (
     tester,
   ) async {
-    await tester.pumpWidget(const BopBopApp());
+    final preferences = FakePreferences();
+    await tester.pumpWidget(BopBopApp(preferences: preferences));
     expect(find.text('BopBop'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('Welcome to BopBop'), findsOneWidget);
     await tester.tap(find.text('Let’s play'));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
+    expect(preferences.isOnboardingComplete, isTrue);
+  });
+
+  testWidgets('returning user skips onboarding after app restart', (
+    tester,
+  ) async {
+    final preferences = FakePreferences();
+    await openHome(tester, preferences);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(BopBopApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Welcome to BopBop'), findsNothing);
   });
 
   test('light and dark themes are configured', () {
@@ -42,6 +62,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GameCatalogScreen), findsOneWidget);
     for (final game in bopBopGames) {
+      await tester.scrollUntilVisible(
+        find.text(game.name),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text(game.name), findsOneWidget);
     }
   });
@@ -64,7 +89,8 @@ void main() {
   testWidgets('settings switches between light and dark themes', (
     tester,
   ) async {
-    await openHome(tester);
+    final preferences = FakePreferences();
+    await openHome(tester, preferences);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Use device setting'));
@@ -73,6 +99,13 @@ void main() {
     await tester.pumpAndSettle();
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(BopBopApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
   });
 
   testWidgets(
@@ -108,7 +141,7 @@ void main() {
     tester,
   ) async {
     await openHome(tester);
-    await tester.tap(find.byTooltip('Profile'));
+    await tester.tap(find.byTooltip('Profile').first);
     await tester.pumpAndSettle();
     expect(find.text('Guest player'), findsOneWidget);
     expect(find.text('Privacy information'), findsOneWidget);
@@ -116,7 +149,6 @@ void main() {
 
   test('route definitions are centralized and distinct', () {
     final routes = [
-      AppRoutes.onboarding,
       AppRoutes.home,
       AppRoutes.games,
       AppRoutes.profile,
@@ -125,4 +157,30 @@ void main() {
     ];
     expect(routes.toSet(), hasLength(routes.length));
   });
+}
+
+class FakePreferences implements PreferenceStore {
+  bool isOnboardingComplete;
+  ThemeMode selectedTheme;
+
+  FakePreferences({
+    this.isOnboardingComplete = false,
+    this.selectedTheme = ThemeMode.system,
+  });
+
+  @override
+  Future<bool> onboardingComplete() async => isOnboardingComplete;
+
+  @override
+  Future<void> setOnboardingComplete() async {
+    isOnboardingComplete = true;
+  }
+
+  @override
+  Future<ThemeMode> themeMode() async => selectedTheme;
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    selectedTheme = mode;
+  }
 }

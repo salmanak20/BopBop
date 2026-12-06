@@ -14,7 +14,7 @@ Make shared laughter easy across generations through short, approachable games w
 - Intended audience: mixed audience including children, teenagers and adults. Exact Play Console age groups and final content rating remain unresolved and must reflect the users the product is genuinely designed and tested for.
 - Client: Flutter and Dart shared codebase; iOS is a future platform where practical.
 - Backend and AI provider: not selected; see [technology evaluation](docs/research/TECHNOLOGY_EVALUATION.md) and [AI evaluation](docs/research/AI_PROVIDER_EVALUATION.md).
-- SDK launchers are present on the inspected workstation. Exact versions could not be verified. No app setup, build, or test command is applicable yet.
+- Flutter 3.41.9 and Dart 3.11.5 are installed. The Android toolchain is configured; `flutter doctor -v` still requests Android SDK license acceptance.
 
 ## Initial game library
 
@@ -29,7 +29,7 @@ See the [game catalog](docs/product/GAME_CATALOG.md) and individual specificatio
 
 ## Architecture at a glance
 
-The proposed system has a Flutter presentation shell, modular game features behind shared contracts, an authenticated/guest identity boundary, and server-authoritative room/game state. A server-side AI gateway is proposed for Roast-a-Thing. These are decisions for planning, not implemented functionality. Details: [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [mobile architecture](docs/architecture/MOBILE_ARCHITECTURE.md), [backend evaluation](docs/research/TECHNOLOGY_EVALUATION.md).
+The app shell, theme, onboarding, home, catalog placeholders and guest settings are implemented. Modular game features, backend identity/rooms, authoritative game state and the AI gateway remain proposals; they are not implemented. Details: [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [mobile architecture](docs/architecture/MOBILE_ARCHITECTURE.md), [backend evaluation](docs/research/TECHNOLOGY_EVALUATION.md).
 
 ## Repository structure
 
@@ -47,9 +47,11 @@ docs/templates/     Reusable phase README template
 
 ## Development
 
-Requirements: Flutter 3.41 or later (Dart 3.10+), Android SDK platform/build-tools, and Java 17 or later. The authoring machine has Flutter 3.41.9, Dart 3.11.5 and Java 21; its Android SDK is incomplete, and Flutter commands cannot access the SDK cache lock in this environment.
+Requirements: Flutter 3.41 or later (Dart 3.10+), Android SDK platform/build-tools, and Java 17 or later. The authoring machine has Flutter 3.41.9, Dart 3.11.5 and Java 21. Flutter tools were run with approved SDK-cache access; no system permissions or PATH configuration were changed.
 
-The Android host/Gradle project has not been generated yet. After installing a writable Flutter SDK and Android SDK, generate the host project with `flutter create --platforms=android .`, then run:
+Android host files are generated with Flutter 3.41.9. The Android application ID is `com.salmanak20.bopbop`; verify package availability and ownership before Play submission. Android compile/target API is 36, aligned with [Google Play's current new-app target requirement](https://support.google.com/googleplay/android-developer/answer/11926878). Run `flutter doctor --android-licenses` interactively and review/accept SDK terms before SDK doctor can report a clean Android toolchain.
+
+Run:
 
 ```powershell
 flutter pub get
@@ -59,7 +61,7 @@ flutter test
 flutter build apk --debug
 ```
 
-These commands are project guidance and have not been run successfully in this environment. See [Phase 1 report](docs/phases/phase-1/README.md) for actual verification results.
+See [Phase 1 report](docs/phases/phase-1/README.md) for actual verification results and the remaining Android SDK license action.
 
 ## Documentation
 
@@ -73,4 +75,4 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 - Current phase: **Phase 1 — Flutter foundation and design system**.
 - Completed: Phase 0 foundation and Phase 1 Flutter UI foundation (Phase 1 validation is partial; see [phase report](docs/phases/phase-1/README.md)).
-- Upcoming: Phase 2 only after Phase 1 toolchain blockers are resolved. No game mechanics have started.
+- Upcoming: Phase 2 only after the SDK license action and remaining Phase 1 prerequisites are resolved. No game mechanics have started.

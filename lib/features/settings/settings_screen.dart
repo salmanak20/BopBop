@@ -52,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
             'Sound & motion',
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          SwitchListTile(
+          const SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('Sound effects'),
             subtitle: const Text('Sound is off in this foundation build.'),

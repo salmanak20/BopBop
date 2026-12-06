@@ -81,12 +81,15 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xl),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Games to get you started',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
+                  Expanded(
+                    child: Text(
+                      'Games to get you started',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   TextButton(
@@ -133,7 +136,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],
-              AppCard(
+              const AppCard(
                 child: const Row(
                   children: [
                     Icon(Icons.favorite_rounded, color: AppColors.coral),

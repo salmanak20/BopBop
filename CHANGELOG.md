@@ -7,9 +7,14 @@ All notable project changes are recorded here. This project has not released sof
 ### Added
 - Flutter application shell, onboarding, home, game catalog placeholders, guest profile/settings, light/dark themes, reusable UI components, and widget tests.
 - Phase 1 implementation report and developer setup notes.
+- Flutter-generated Android host/Gradle project and local onboarding/theme persistence.
 
-### Limitations
-- Flutter CLI analysis/tests and Android APK build could not run because SDK cache access is blocked and Android SDK platform/build-tools are absent.
+### Updated
+- Restored Flutter SDK command access through approved execution; generated the Android scaffold without overwriting Dart source or Phase 0 docs.
+- Set Android compile/target API 36 and app ID `com.salmanak20.bopbop`; added cached `shared_preferences` for local persistence.
+
+### Verification
+- Flutter analysis, widget tests, and debug APK build pass. Android SDK licenses still require acceptance before doctor reports a clean toolchain.
 
 ## [Phase 0 strategy update]
 

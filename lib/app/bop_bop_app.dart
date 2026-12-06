@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import 'app_preferences.dart';
 import '../features/games/game_catalog_screen.dart';
 import '../features/games/game_placeholder_screen.dart';
 import '../features/home/home_screen.dart';
@@ -11,7 +14,9 @@ import '../theme/app_theme.dart';
 import 'app_routes.dart';
 
 class BopBopApp extends StatefulWidget {
-  const BopBopApp({super.key});
+  const BopBopApp({super.key, this.preferences});
+
+  final PreferenceStore? preferences;
 
   @override
   State<BopBopApp> createState() => _BopBopAppState();
@@ -19,8 +24,46 @@ class BopBopApp extends StatefulWidget {
 
 class _BopBopAppState extends State<BopBopApp> {
   ThemeMode _themeMode = ThemeMode.system;
+  late final PreferenceStore _preferences =
+      widget.preferences ?? AppPreferences();
+  late final Future<bool> _startup = _restoreStartup();
 
-  void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
+  Future<bool> _restoreStartup() async {
+    var onboardingComplete = false;
+    var restoredTheme = ThemeMode.system;
+    try {
+      onboardingComplete = await _preferences.onboardingComplete();
+      restoredTheme = await _preferences.themeMode();
+    } on Object {
+      // A missing or unavailable preference store uses first-run defaults.
+    }
+    if (mounted) setState(() => _themeMode = restoredTheme);
+    return onboardingComplete;
+  }
+
+  Future<void> _completeOnboarding(BuildContext context) async {
+    try {
+      await _preferences.setOnboardingComplete();
+    } on Object {
+      // Continue for this session; onboarding will appear again next launch.
+    }
+    if (context.mounted) {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+    }
+  }
+
+  void _setThemeMode(ThemeMode mode) {
+    setState(() => _themeMode = mode);
+    unawaited(_persistThemeMode(mode));
+  }
+
+  Future<void> _persistThemeMode(ThemeMode mode) async {
+    try {
+      await _preferences.saveThemeMode(mode);
+    } on Object {
+      // The selected theme remains active until the app closes.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,13 +73,19 @@ class _BopBopAppState extends State<BopBopApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: const SplashScreen(),
+      home: FutureBuilder<bool>(
+        future: _startup,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const SplashScreen();
+          }
+          if (snapshot.data == true) return const HomeScreen();
+          return OnboardingScreen(
+            onContinue: () => _completeOnboarding(context),
+          );
+        },
+      ),
       routes: {
-        AppRoutes.splash: (_) => const SplashScreen(),
-        AppRoutes.onboarding: (context) => OnboardingScreen(
-          onContinue: () =>
-              Navigator.of(context).pushReplacementNamed(AppRoutes.home),
-        ),
         AppRoutes.home: (_) => const HomeScreen(),
         AppRoutes.games: (_) => const GameCatalogScreen(),
         AppRoutes.profile: (_) => const ProfileScreen(),
