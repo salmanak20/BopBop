@@ -1,0 +1,14 @@
+# Documentation index
+
+## Product
+- [PRD](product/PRD.md) · [MVP scope](product/MVP_SCOPE.md) · [Brand](product/BRAND_GUIDELINES.md) · [Game catalog](product/GAME_CATALOG.md) · [Journeys](product/USER_JOURNEYS.md)
+## Architecture
+- [System](architecture/SYSTEM_OVERVIEW.md) · [Mobile](architecture/MOBILE_ARCHITECTURE.md) · [Backend](architecture/BACKEND_ARCHITECTURE.md) · [Game modules](architecture/GAME_MODULE_ARCHITECTURE.md) · [Data model](architecture/DATA_MODEL.md)
+## Design and games
+- [Navigation](design/NAVIGATION.md) · [Screens](design/SCREEN_SPECIFICATIONS.md) · [Judge-a-Lot](games/JUDGE_A_LOT.md) · [Wrongos](games/WRONGOS.md) · [Slang Clash](games/SLANG_CLASH.md) · [Roast-a-Thing](games/ROAST_A_THING.md)
+## Safety and research
+- [Data inventory](security/PRIVACY_DATA_INVENTORY.md) · [Safety](security/SAFETY_AND_MODERATION.md) · [Threat model](security/THREAT_MODEL.md) · [Store policy research](research/APP_STORE_POLICY_RESEARCH.md) · [Technology evaluation](research/TECHNOLOGY_EVALUATION.md) · [AI evaluation](research/AI_PROVIDER_EVALUATION.md)
+## Decisions and delivery
+- [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
+
+Research is a planning snapshot, not legal advice or launch clearance. Recheck source policies before submission.

@@ -1,0 +1,3 @@
+# Game module architecture
+
+Each game is a feature module implementing a shared manifest (id, display name, version, supported modes, player bounds, accessibility notes), rules presentation, session UI and typed commands/events. Shared platform owns identity, room lifecycle, moderation, navigation, telemetry and result sharing. Server rules own turn/vote deadlines, eligibility and scoring. Module versions are pinned to room sessions; schema migrations are explicit. Games cannot load executable content from users or bypass safety APIs. Contract and module tests belong to later implementation phases.
