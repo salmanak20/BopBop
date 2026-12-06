@@ -63,7 +63,7 @@ flutter build apk --debug
 - [ ] Android SDK licenses accepted by the user; doctor still shows one warning.
 - [ ] Confirm application ID ownership/uniqueness before Play submission.
 - [x] No Phase 2/gameplay implementation started.
-- [ ] Remediation commit and clean-tree verification (completed after review).
+- [x] Remediation commit and clean-tree verification.
 
 ## Security and privacy
 No network calls, account data, analytics or permissions are used. Local preferences store only onboarding completion and theme mode. Real privacy/support links remain pre-release requirements. This is not store-ready for the mixed audience.
