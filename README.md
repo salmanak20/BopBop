@@ -2,7 +2,7 @@
 
 **Play. Laugh. Repeat.**
 
-BopBop is an Android-first comedy arcade for solo play and private play with friends and family. This repository contains the Flutter UI foundation and Phase 0 planning documentation. Game mechanics and backend services are not implemented.
+BopBop is an Android-first comedy arcade for solo play and private play with friends and family. The Flutter app includes four offline solo game loops and local pass-and-play modes. Player text uses a limited local heuristic and session-only report/host controls; these are prototypes, not production moderation. Online rooms, account services, ongoing moderation operations and AI photo processing are not implemented.
 
 ## Product vision
 
@@ -23,13 +23,13 @@ Make shared laughter easy across generations through short, approachable games w
 | Judge-a-Lot | Ridiculous everyday cases, arguments, votes and unserious verdicts. |
 | Wrongos | Funny incorrect answers to ordinary questions. |
 | Slang Clash | Inclusive teams interpret slang and expressions across eras and cultures. |
-| Roast-a-Thing | A safety-gated AI roast of an inanimate object photo. |
+| Roast-a-Thing | Players write playful one-liners about fictional inanimate objects and vote locally. |
 
-See the [game catalog](docs/product/GAME_CATALOG.md) and individual specifications in `docs/games/`.
+See the [game catalog](docs/product/GAME_CATALOG.md), [Phase 2 implementation report](docs/phases/phase-2/README.md), and individual specifications in `docs/games/`.
 
 ## Architecture at a glance
 
-The app shell, theme, onboarding, home, catalog placeholders and guest settings are implemented. Modular game features, backend identity/rooms, authoritative game state and the AI gateway remain proposals; they are not implemented. Details: [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [mobile architecture](docs/architecture/MOBILE_ARCHITECTURE.md), [backend evaluation](docs/research/TECHNOLOGY_EVALUATION.md).
+The app shell, theme, onboarding, home, catalog, guest settings and local game sessions are implemented. Local session state is in memory and is not synchronized or persisted. Backend identity/rooms, authoritative multiplayer state and the Roast-a-Thing photo/AI gateway remain proposals. See [mobile architecture](docs/architecture/MOBILE_ARCHITECTURE.md) and [game module architecture](docs/architecture/GAME_MODULE_ARCHITECTURE.md).
 
 ## Repository structure
 
@@ -61,7 +61,7 @@ flutter test
 flutter build apk --debug
 ```
 
-See [Phase 1 report](docs/phases/phase-1/README.md) for actual verification results and the remaining Android SDK license action.
+See the [Phase 1 report](docs/phases/phase-1/README.md) for historical verification results. The current `flutter doctor -v` check reports all Android SDK licenses accepted; verify the application ID and release requirements before store work.
 
 ## Documentation
 
@@ -73,6 +73,6 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 ## Phase status
 
-- Current phase: **Phase 1 — Flutter foundation and design system**.
-- Completed: Phase 0 foundation and Phase 1 Flutter UI foundation (Phase 1 validation is partial; see [phase report](docs/phases/phase-1/README.md)).
-- Upcoming: Phase 2 only after the SDK license action and remaining Phase 1 prerequisites are resolved. No game mechanics have started.
+- Current phase: **Phase 2 — Core game experience**.
+- Phase 1 validation was recorded as partial; the current environment now reports all Android SDK licenses accepted. Package ID ownership and release decisions remain open.
+- See the [Phase 2 report](docs/phases/phase-2/README.md) for implementation and validation status.

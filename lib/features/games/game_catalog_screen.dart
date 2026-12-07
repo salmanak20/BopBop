@@ -51,7 +51,7 @@ const bopBopGames = <GameSummary>[
     name: 'Roast-a-Thing',
     tagline: 'Your stuff has opinions. Unfortunately.',
     description:
-        'A future feature will give safe, screened object photos a playful roast.',
+        'Write playful one-liners about fictional everyday objects and vote for a favorite.',
     icon: Icons.breakfast_dining_rounded,
     accent: AppColors.mint,
   ),

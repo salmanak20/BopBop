@@ -1,0 +1,28 @@
+-- Prepared Supabase database integration test checklist (not executable SQL).
+-- The database is not running in the current environment; this checklist has
+-- NOT been executed. See ../README.md and docs/phases/phase-3/TEST_PLAN.md.
+--
+-- Implement as pgTAP assertions when local Supabase is available. Each item
+-- must run with separate authenticated guest JWTs as indicated in the matrix:
+-- 1. Guest sign-in: Auth emulator returns two distinct anonymous subjects.
+-- 2. Room creation: create_room creates one room and one host member atomically.
+-- 3. Room joining: join_room accepts a live code and adds one unique member.
+-- 4. Invalid room code: malformed and unknown/expired codes fail without
+--    revealing whether a room exists.
+-- 5. Host authorization: host can select a game and start; a player cannot.
+-- 6. Nonmember denial: outsider cannot select/read a room or its member list.
+-- 7. Duplicate command: retrying the same key+payload returns the saved result
+--    and leaves room.version unchanged; key reuse with another payload fails.
+-- 8. Concurrent state update: two sessions using the same expected version
+--    serialize; exactly one advances the version and the other conflicts.
+-- 9. Version conflict: stale expectedVersion returns version_conflict and has
+--    no state or receipt side effect.
+-- 10. Reconnection: reconnecting member can fetch an authoritative current
+--     snapshot; former/outsider identity remains denied.
+-- 11. Report submission: member persists a report with allowed reason and
+--     reporter attribution; reporter can read their own report.
+-- 12. Unauthorized report modification: authenticated client UPDATE/DELETE
+--     is denied; reporter cannot view another user's report.
+--
+-- Concurrent case 8 requires two independent sessions and cannot be faithfully
+-- tested in one transaction. Use a small local integration harness for it.

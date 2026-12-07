@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'app_preferences.dart';
 import '../features/games/game_catalog_screen.dart';
-import '../features/games/game_placeholder_screen.dart';
+import '../features/games/game_play_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/onboarding/splash_screen.dart';
@@ -109,7 +109,7 @@ class _BopBopAppState extends State<BopBopApp> {
             );
           }
           return MaterialPageRoute<void>(
-            builder: (_) => GamePlaceholderScreen(game: argument),
+            builder: (_) => GamePlayScreen(game: argument),
           );
         }
         return null;

@@ -9,7 +9,7 @@
 ## Safety and research
 - [Data inventory](security/PRIVACY_DATA_INVENTORY.md) · [Safety](security/SAFETY_AND_MODERATION.md) · [Threat model](security/THREAT_MODEL.md) · [Google Play policy research](research/APP_STORE_POLICY_RESEARCH.md) · [Android-first release strategy](research/RELEASE_STRATEGY.md) · [Technology evaluation](research/TECHNOLOGY_EVALUATION.md) · [AI evaluation](research/AI_PROVIDER_EVALUATION.md)
 ## Decisions and delivery
-- [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase 1 report](phases/phase-1/README.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
+- [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase 1 report](phases/phase-1/README.md) · [Phase 2 report](phases/phase-2/README.md) · [Phase 3 backend foundation](phases/phase-3/README.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
 
 ## Application implementation
 - Flutter source: `lib/` · widget tests: `test/` · package manifest: `pubspec.yaml`

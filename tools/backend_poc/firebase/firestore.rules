@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roomMember(data) {
+      return signedIn() && data.memberUids.hasAny([request.auth.uid]);
+    }
+
+    match /rooms/{roomId} {
+      // Clients may create only an empty lobby. Joins and all later room
+      // transitions must go through an authenticated trusted command service.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'hostUid', 'memberUids', 'version', 'phase', 'gameId', 'status'
+        ])
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.version == 0
+        && request.resource.data.phase == 'lobby'
+        && request.resource.data.gameId == null
+        && request.resource.data.status == 'lobby';
+      allow get, list: if roomMember(resource.data);
+      // No client may update room state, including host clients.
+      allow update: if false;
+      allow delete: if false;
+
+      match /{privateCollection}/{documentId} {
+        allow read: if roomMember(
+          get(/databases/$(database)/documents/rooms/$(roomId)).data
+        );
+        allow write: if false;
+      }
+    }
+  }
+}

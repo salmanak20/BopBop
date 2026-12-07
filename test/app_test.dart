@@ -71,20 +71,21 @@ void main() {
     }
   });
 
-  testWidgets(
-    'game cards open named placeholder destinations and back returns',
-    (tester) async {
-      await openHome(tester);
-      await tester.tap(find.text('Explore games'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Judge-a-Lot'));
-      await tester.pumpAndSettle();
-      expect(find.text('Judge-a-Lot is coming soon'), findsOneWidget);
-      await tester.tap(find.text('Back to games'));
-      await tester.pumpAndSettle();
-      expect(find.byType(GameCatalogScreen), findsOneWidget);
-    },
-  );
+  testWidgets('game cards open instructions and player setup', (tester) async {
+    await openHome(tester);
+    await tester.tap(find.text('Explore games'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Judge-a-Lot'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Local pass-and-play · No account or internet required'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Set up players'));
+    await tester.pumpAndSettle();
+    expect(find.text('Who is playing?'), findsOneWidget);
+    expect(find.text('Start game'), findsOneWidget);
+  });
 
   testWidgets('settings switches between light and dark themes', (
     tester,

@@ -16,7 +16,9 @@
 | Report/block | Report reason, confirmation, block/hide control and support path |
 | Help/support | Public support contact, safety/reporting route, privacy policy and localized guidance where supported |
 
-## Phase 1 implementation notes
-Implemented: splash, onboarding, responsive home, four game-selection cards with explicit placeholder destinations, guest profile, appearance setting (system/light/dark), about and privacy-information dialogs. Privacy policy and support are clearly identified as pre-release requirements. Game details, gameplay, account linking, actual privacy URL, support contact, persisted preferences and age-assurance flow are not implemented.
+## Phase 1 and Phase 2 implementation notes
+Implemented: splash, onboarding, responsive home, four game cards, guest profile, appearance setting (system/light/dark), about and privacy-information dialogs. The game destination now shows instructions, nickname setup, a local round loop, scoring/results and replay. Screens scroll on small devices; game presentation is constrained to a readable width.
+
+Sessions are local pass-and-play and in-memory. Online rooms, account linking, share/report/block flows, age-assurance, actual privacy URL and support contact are not implemented. Roast-a-Thing uses fictional bundled object prompts; photo selection and AI processing are explicitly deferred. Free-text submissions have length validation but no robust moderation; this client-only build is not release-ready for a child-facing or online experience.
 
 All screens need scalable text, screen-reader names/order, visible focus, sufficient contrast, reduced motion, touch targets and non-color status. Numeric dimensions and finalized visual comps are deferred to design implementation.

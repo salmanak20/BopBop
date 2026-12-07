@@ -5,6 +5,7 @@
 .packages
 build/
 coverage/
+firestore-debug.log
 
 # IDEs
 .idea/
