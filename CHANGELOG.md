@@ -5,6 +5,9 @@ All notable project changes are recorded here. This project has not released sof
 ## [Unreleased]
 
 ### Added
+- `tools/qa_apk.mjs`, which builds the release version for testing on a phone. It is signed with the computer's debug key, so Google Play refuses it.
+- Tests that every page fits split screens, foldables and tablets, also with large text, and that a double tap opens a page only once.
+- Phase 8 documents: starting audit, device test report, owner actions and report. The phone procedure covers updates, TalkBack and connecting a phone; the Play Console checklist has an invitation and a feedback form for testers.
 - `tools/signing/build_release.ps1`, which asks for the upload key password, builds the Play Store bundle and checks it, without writing the password anywhere.
 - Phase 7 documents: owner decisions, Play Console checklist, data safety worksheet, bundle check and store graphics list.
 - BopBop's own artwork: a mascot, a character for each game, an adaptive and themed launcher icon, and a matching splash screen. `tools/branding/generate.py` draws all of it.
@@ -26,6 +29,8 @@ All notable project changes are recorded here. This project has not released sof
 - Phase 2 implementation and limitations report.
 
 ### Changed
+- The signing script opens the key before it builds, and checks that exactly this key signed the finished bundle.
+- Git also ignores Firebase and Google Cloud settings, copied bundles and APKs, and Java crash dumps.
 - Release builds open and check the upload key first: wrong password, wrong name, debug key, weak or short-lived key, or a key inside the project stops the build at once.
 - Android's autofill service no longer reads nicknames and answers.
 - The privacy policy draft and screen mention Android's own Copy and Share choices for selected text.
@@ -42,6 +47,9 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- The text filter no longer refuses "therapist", "a bit chilly", "this rap is terrible" and similar phrases, online or offline. Phase 5 had meant to fix "therapist".
+- A failed release build no longer leaves an older bundle at the upload path, and a bundle that fails its checks is renamed.
+- The bundle check refuses a signed bundle to which a file was added afterwards.
 - Solo Slang Clash no longer offers to remove the only player.
 - A mistake in the player names is always brought into view, also with a long list on a small phone.
 - Screen readers no longer read the progress bar as a bare number.

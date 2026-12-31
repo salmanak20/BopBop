@@ -68,6 +68,8 @@ flutter build apk --debug
 
 To make and check a release bundle, see [signing](docs/releases/ANDROID_SIGNING.md). Without the owner's key the bundle is unsigned.
 
+To try the release version on a phone, run `node tools/qa_apk.mjs` and follow the [phone procedure](docs/releases/DEVICE_TEST_PROCEDURE.md). That file is for testing only; Google Play refuses it.
+
 See the [Phase 1 report](docs/phases/phase-1/README.md) for historical verification results. The current `flutter doctor -v` check reports all Android SDK licenses accepted; verify the application ID and release requirements before store work.
 
 ## Documentation
@@ -80,7 +82,7 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 ## Phase status
 
-- Current phase: **Phase 7 — Google Play release preparation** (partial: no production key, no phone test, owner and legal items open). See the [Phase 7 report](docs/releases/PHASE_7_REPORT.md) and the [decisions for the owner](docs/releases/PHASE_7_OWNER_DECISIONS.md). Before it: [Phase 6](docs/releases/PHASE_6_REPORT.md).
+- Current phase: **Phase 8 — Google Play internal testing** (partial: no production key, no signed bundle, no phone test, owner approvals open). See the [Phase 8 report](docs/releases/PHASE_8_REPORT.md) and the [owner's next steps](docs/releases/PHASE_8_OWNER_ACTIONS.md). Before it: [Phase 7](docs/releases/PHASE_7_REPORT.md) and [Phase 6](docs/releases/PHASE_6_REPORT.md).
 - Online multiplayer: see the [Phase 4](docs/phases/phase-4/README.md) and [Phase 5](docs/phases/phase-5/README.md) reports. Not deployed, and not part of the Play Store app.
 - Phase 1 validation was recorded as partial; the current environment now reports all Android SDK licenses accepted. Package ID ownership and release decisions remain open.
 - See the [Phase 2 report](docs/phases/phase-2/README.md) for implementation and validation status.

@@ -9,8 +9,8 @@ const blockedTerms = [
   'kike', 'spic', 'chink', 'wetback', 'retard', 'rape', 'rapist', 'porn',
   'nude', 'nudes', 'blowjob', 'handjob', 'masturbate',
 ];
-/** Terms that also appear across or inside ordinary words: "this picture", "finish it", "grape". */
-const ambiguousTerms = ['shit', 'cunt', 'dyke', 'kike', 'spic', 'chink', 'retard', 'rape', 'porn', 'nude', 'nudes'];
+/** Terms that also appear across or inside ordinary words: "this picture", "finish it", "a bit chilly", "grape". */
+const ambiguousTerms = ['shit', 'cunt', 'dyke', 'kike', 'spic', 'chink', 'retard', 'rape', 'rapist', 'porn', 'nude', 'nudes', 'bitch'];
 const innocentParts = /grape|scrape|drape|trapez|parapet|rapeseed|therapist|therapeu|spic(?=[aeiouy])|scunthorpe|retardant/g;
 const maxLength = 140;
 const personalInfo = [

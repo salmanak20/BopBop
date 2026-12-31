@@ -47,7 +47,7 @@ Checked in code and by tests on local emulators.
 
 It does not make the app safe, and must never be described that way. It knows a few English words. It does not understand other languages, context, insinuation, bullying without swear words, grooming, or most spellings designed to get past it. It also makes mistakes: "I beat you at chess" is refused as a threat.
 
-Phase 5 fixed one class of mistake: it refused "grapes", "spicy", "this picture", "finish it" and "therapist". It did not make the filter reliable.
+Phase 5 fixed one class of mistake: it refused "grapes", "spicy", "this picture" and "finish it". Phase 8 did the same for "therapist" and "a bit chilly". Mistakes remain, such as "what a skill you have" and "an upbeat hermit crab", refused as threats. The filter is not reliable.
 
 **Recommended approach, in layers:**
 

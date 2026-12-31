@@ -27,6 +27,22 @@ signing.properties
 *.pepk
 *.pem
 *.der
+*.bks
+*.key
+# Firebase and Google Cloud configuration. The Play Store app has none.
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*serviceAccount*.json
+# Built apps, wherever they are copied
+*.aab
+*.apk
+*.apks
+*.idsig
+# Crash dumps of Java: a heap dump can contain the signing password
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
 # Local secrets
 .env
 .env.*

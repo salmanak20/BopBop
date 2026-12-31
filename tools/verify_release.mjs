@@ -1,7 +1,8 @@
 // Inspects a built Play Store bundle, not the source it came from.
-//   node tools/verify_release.mjs [path/to/app-release.aab] [--allow-unsigned] [--report file.md]
+//   node tools/verify_release.mjs [path/to/app-release.aab] [--allow-unsigned] [--certificate SHA-256] [--report file.md]
 // Exits with 0 only when every check passes. --allow-unsigned accepts a missing
 // signature, for trying a build without the owner's key. The debug key always fails.
+// --certificate also requires that this key signed it: the fingerprint keytool shows.
 // --report also writes the result to a Markdown file.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -15,6 +16,9 @@ const args = process.argv.slice(2);
 const reportAt = args.indexOf('--report');
 const report = reportAt < 0 ? null : args.splice(reportAt, 2)[1];
 if (reportAt >= 0 && !report) throw new Error('--report needs a file name.');
+const certificateAt = args.indexOf('--certificate');
+const expected = certificateAt < 0 ? null : args.splice(certificateAt, 2)[1]?.toUpperCase();
+if (certificateAt >= 0 && !/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(expected ?? '')) throw new Error('--certificate needs a SHA-256 fingerprint such as AB:CD:...');
 const allowUnsigned = args.includes('--allow-unsigned');
 const path = resolve(args.find((arg) => !arg.startsWith('--')) ?? join(repo, 'build/app/outputs/bundle/release/app-release.aab'));
 
@@ -127,11 +131,14 @@ const signed = [...files.keys()].some((name) => /^META-INF\/.*\.(RSA|EC|DSA)$/.t
 if (!signed) {
   if (allowUnsigned) say('NOTE  not signed: Google Play will refuse this file');
   else check(false, 'not signed: Google Play will refuse this file');
+  if (expected) check(false, 'signed with the expected key');
 } else {
-  const verified = spawnSync('jarsigner', ['-verify', path], { encoding: 'utf8' });
+  // Bit 16 of the strict exit code: files added after signing. "jar verified" ignores them.
+  const verified = spawnSync('jarsigner', ['-verify', '-strict', path], { encoding: 'utf8' });
   const certificate = spawnSync('keytool', ['-printcert', '-jarfile', path], { encoding: 'utf8' }).stdout ?? '';
-  check(/jar verified/.test(verified.stdout ?? ''), 'signature is intact');
+  check(/jar verified/.test(verified.stdout ?? '') && !(verified.status & 16), 'signature is intact and covers every file');
   check(!/CN=Android Debug/.test(certificate) && /SHA256:/.test(certificate), `signed by ${/Owner: (.*)/.exec(certificate)?.[1]?.trim() ?? 'unknown'}`);
+  if (expected) check(certificate.toUpperCase().includes(`SHA256: ${expected}`), `signed with the expected key ${expected}`);
   say(`      ${/SHA256: .*/.exec(certificate)?.[0] ?? ''}\n      ${/Valid from: .*/.exec(certificate)?.[0] ?? ''}`);
 }
 say(failed ? '\nNOT ready.' : signed ? '\nAll checks passed.' : '\nContents pass, but the bundle is NOT SIGNED and cannot be uploaded.');

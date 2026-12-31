@@ -39,10 +39,10 @@ class ContentSafetyService {
   };
 
   /// Terms that also appear across or inside ordinary words, such as "this
-  /// picture", "finish it" and "grape".
+  /// picture", "finish it", "a bit chilly", "rap is the best" and "grape".
   static const _ambiguousTerms = <String>{
     'shit', 'cunt', 'dyke', 'kike', 'spic', 'chink', //
-    'retard', 'rape', 'porn', 'nude', 'nudes',
+    'retard', 'rape', 'rapist', 'porn', 'nude', 'nudes', 'bitch',
   };
   static final _innocentParts = RegExp(
     'grape|scrape|drape|trapez|parapet|rapeseed|therapist|therapeu|'

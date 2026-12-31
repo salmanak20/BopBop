@@ -3,6 +3,29 @@ import 'package:bopbop/features/games/game_session.dart';
 import 'package:bopbop/features/games/content_safety.dart';
 
 void main() {
+  test('the text filter accepts ordinary phrases that hide a blocked word', () {
+    for (final text in [
+      'My sock needs a therapist.',
+      'It was a bit chilly at the picnic.',
+      'The moon is a bit cheesy.',
+      'This rap is terrible.',
+      'The trap is the sandwich.',
+    ]) {
+      expect(
+        ContentSafetyService.validate(text).accepted,
+        isTrue,
+        reason: text,
+      );
+    }
+    for (final text in ['bitches', 'b i t c h', 'B1TCH', 'bit ch', 'rapists']) {
+      expect(
+        ContentSafetyService.validate(text).accepted,
+        isFalse,
+        reason: text,
+      );
+    }
+  });
+
   test('local safety rejects blank and obvious abusive content', () {
     expect(ContentSafetyService.validate('  ').accepted, isFalse);
     expect(ContentSafetyService.validate('you are a bitch').accepted, isFalse);

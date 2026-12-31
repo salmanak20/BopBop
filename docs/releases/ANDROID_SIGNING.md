@@ -49,6 +49,13 @@ Expect `4096-bit RSA`, a date after 2033, and your name, not `Android Debug`. Wr
 - Keep the password in the password manager, not on that drive.
 - Test the backup once: run step 3 on the copy.
 - Do not email the key or put it in a shared folder or in Git.
+- Write down, in the password manager, where the backup is and the SHA-256 from step 3. You need both on the day the computer breaks.
+
+| If you lose | What happens |
+|---|---|
+| The key file, but have the backup and password | Copy it back. Nothing else changes. |
+| The key and every backup, or the password | No updates until Google accepts a new upload key; see [below](#if-the-key-or-password-leaks). The app and its users are not affected. |
+| Access to the Google account of the Play Console | You lose the app itself. Turn on two-step verification and keep its recovery codes. |
 
 ## 5. Build and check
 
@@ -58,7 +65,21 @@ Recommended. It asks for the password, keeps it out of files and history, builds
 powershell -ExecutionPolicy Bypass -File tools\signing\build_release.ps1
 ```
 
-It must end with `All checks passed.` Compare the SHA-256 beside "signed by" with the one from step 3.
+It opens the key first and shows its SHA-256: compare it with the one from step 3. At the end it checks that exactly this key signed the finished bundle, and that no file was added afterwards. It must end with `All checks passed.`
+
+| File in `build/app/outputs/bundle/release` | Meaning |
+|---|---|
+| `app-release.aab` | Upload this one, but only after `All checks passed.` |
+| `app-release.previous.aab` | From an earlier run. Do not upload. |
+| `app-release.REJECTED.aab` | Failed a check. Do not upload. |
+
+After a failed build there is no `app-release.aab`, so an old one cannot be uploaded by mistake.
+
+To check a finished bundle again later, with your own fingerprint:
+
+```powershell
+node tools/verify_release.mjs --certificate YOUR_SHA_256
+```
 
 While Gradle stays open in the background, it can hold the password in memory. Restart the computer, or run `.\gradlew --stop` in `android`, if others use it.
 
@@ -87,15 +108,18 @@ Raise the number after `+` in `pubspec.yaml` before every later upload.
 
 ## What the build refuses
 
-It stops within seconds and never prints a value:
+It stops within seconds and never prints a password. The script finds the first four itself; Gradle finds the rest, and all of them if you call `flutter build` yourself:
 
 | Problem | Message begins |
 |---|---|
+| No key file at that place | There is no key file at |
+| Wrong password, wrong name, or not a key file | The key cannot be opened |
+| Key inside the project folder | Keep the upload key outside the project folder |
+| Java, Node or Flutter missing | ... was not found |
 | A setting is missing | The upload key is incomplete |
 | No such file | storeFile does not point to an existing file |
 | Wrong password, or not a key file | The key file cannot be opened / The key cannot be opened |
 | Wrong name | The key file has no key with the name given in keyAlias |
-| Key inside the project folder | Keep the upload key outside the project folder |
 | Android's debug key, even renamed | The Android debug key must not sign a release |
 | Not RSA, or under 2048 bits | Google Play needs an RSA upload key |
 | Ends before October 23, 2033 | Google Play needs a key that is valid |
