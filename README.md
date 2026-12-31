@@ -44,7 +44,9 @@ docs/decisions/     ADRs and unresolved decisions
 docs/phases/        Phase completion records
 backend/firebase/   Trusted online backend and its tests (local emulators)
 online/             The app with online play, for local testing. Holds all Firebase code.
-tools/              Provider experiments and the online end-to-end check
+assets/             Mascot and game characters, drawn by tools/branding/
+tools/              Brand artwork, release bundle check, provider experiments
+docs/releases/      Offline release: report, store listing, signing, privacy
 docs/templates/     Reusable phase README template
 ```
 
@@ -64,6 +66,8 @@ flutter test
 flutter build apk --debug
 ```
 
+To make and check a release bundle, see [signing](docs/releases/ANDROID_SIGNING.md). Without the owner's key the bundle is unsigned.
+
 See the [Phase 1 report](docs/phases/phase-1/README.md) for historical verification results. The current `flutter doctor -v` check reports all Android SDK licenses accepted; verify the application ID and release requirements before store work.
 
 ## Documentation
@@ -76,6 +80,7 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 ## Phase status
 
-- Current phase: **Phase 4 — Online multiplayer foundation** (partial: emulator-tested, not deployed). See the [Phase 4 report](docs/phases/phase-4/README.md).
+- Current phase: **Phase 6 — Offline launch readiness** (partial: no production key, no phone test, owner and legal items open). See the [Phase 6 report](docs/releases/PHASE_6_REPORT.md).
+- Online multiplayer: see the [Phase 4](docs/phases/phase-4/README.md) and [Phase 5](docs/phases/phase-5/README.md) reports. Not deployed, and not part of the Play Store app.
 - Phase 1 validation was recorded as partial; the current environment now reports all Android SDK licenses accepted. Package ID ownership and release decisions remain open.
 - See the [Phase 2 report](docs/phases/phase-2/README.md) for implementation and validation status.

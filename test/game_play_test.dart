@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Report entry').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('harassment'));
+    await tester.tap(find.text('Harassment'));
     await tester.pumpAndSettle();
     expect(find.textContaining('reported and hidden'), findsOneWidget);
     expect(find.text('Reported entry from Alex'), findsOneWidget);
@@ -208,7 +208,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Report entry').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('other'));
+      await tester.tap(find.text('Other'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Remove'));
       await tester.pumpAndSettle();

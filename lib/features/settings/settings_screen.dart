@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_routes.dart';
 import '../../shared/widgets/app_card.dart';
-import '../../shared/widgets/main_navigation_bar.dart';
 import '../../theme/app_spacing.dart';
+import '../privacy/privacy_policy.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -20,9 +20,15 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: AppSpacing.page(context),
         children: [
-          Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
+          Semantics(
+            header: true,
+            child: Text(
+              'Appearance',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
           const SizedBox(height: AppSpacing.sm),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -49,30 +55,21 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(
-            'Sound & motion',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SwitchListTile(
+          const ListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Sound effects'),
-            subtitle: const Text('Sound is off in this foundation build.'),
-            value: false,
-            onChanged: null,
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Reduced motion'),
-            subtitle: const Text(
-              'BopBop respects your device motion preference.',
+            leading: Icon(Icons.animation_rounded),
+            title: Text('Motion'),
+            subtitle: Text(
+              'Follows the reduced-motion setting of your device.',
             ),
-            value: MediaQuery.disableAnimationsOf(context),
-            onChanged: null,
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(
-            'Privacy & support',
-            style: Theme.of(context).textTheme.titleMedium,
+          Semantics(
+            header: true,
+            child: Text(
+              'Privacy & support',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -85,11 +82,13 @@ class SettingsScreen extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.support_agent_rounded),
             title: Text('Support'),
-            subtitle: Text('Support contact will be published before release.'),
+            subtitle: SelectableText(
+              supportEmail ??
+                  'Support contact will be published before release.',
+            ),
           ),
         ],
       ),
-      bottomNavigationBar: const MainNavigationBar(selectedIndex: 0),
     );
   }
 }

@@ -16,8 +16,12 @@ firestore-debug.log
 android/local.properties
 android/.gradle/
 android/app/build/
+# Signing keys and their passwords. Never commit these.
+key.properties
 *.jks
 *.keystore
+*.p12
+*.pfx
 
 # OS files
 .DS_Store

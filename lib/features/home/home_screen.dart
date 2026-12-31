@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../../app/app_routes.dart';
 import '../../shared/widgets/app_button.dart';
 import '../../shared/widgets/app_card.dart';
+import '../../shared/widgets/bop_mascot.dart';
 import '../../shared/widgets/main_navigation_bar.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../games/game_art.dart';
 import '../games/game_catalog_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -54,13 +56,23 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Play. Laugh. Repeat.',
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: colors.onPrimaryContainer,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              'Play. Laugh. Repeat.',
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                    color: colors.onPrimaryContainer,
+                                  ),
+                            ),
                           ),
+                        ),
+                        const BopMascot(size: 96),
+                      ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
@@ -83,13 +95,14 @@ class HomeScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      'Games to get you started',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        'Games to get you started',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   TextButton(
@@ -109,10 +122,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      CircleAvatar(
-                        backgroundColor: game.accent.withValues(alpha: 0.14),
-                        child: Icon(game.icon, color: game.accent),
-                      ),
+                      GameArt(game: game, size: 56),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Column(
@@ -139,7 +149,7 @@ class HomeScreen extends StatelessWidget {
               const AppCard(
                 child: const Row(
                   children: [
-                    Icon(Icons.favorite_rounded, color: AppColors.coral),
+                    Icon(Icons.favorite_rounded, color: AppColors.coralTile),
                     SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(

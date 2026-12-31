@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/widgets/app_button.dart';
+import '../../shared/widgets/bop_mascot.dart';
 import '../../theme/app_spacing.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -10,7 +11,6 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
@@ -26,20 +26,8 @@ class OnboardingScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 112,
-                          height: 112,
-                          decoration: BoxDecoration(
-                            color: colors.primaryContainer,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.celebration_rounded,
-                            size: 56,
-                            color: colors.onPrimaryContainer,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
+                        const BopMascot(size: 128),
+                        const SizedBox(height: AppSpacing.md),
                         Text(
                           'Welcome to BopBop',
                           style: Theme.of(context).textTheme.headlineMedium
@@ -75,7 +63,7 @@ class OnboardingScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: AppSpacing.md),
                         Text(
-                          'Family-friendly fun, with safety built in.',
+                          'Works without internet. Play kindly.',
                           style: Theme.of(context).textTheme.bodySmall,
                           textAlign: TextAlign.center,
                         ),

@@ -192,21 +192,37 @@ class GameSession {
   int _reportId(int authorIndex) => roundIndex * 8 + authorIndex;
   int reportIdForAuthor(int authorIndex) => _reportId(authorIndex);
 
-  void _finishVoting() {
+  /// Everyone with the most votes, or nobody when there were no votes.
+  List<int> _voteLeaders() {
     final tally = <int, int>{};
     for (final author in votes.values.where((author) => author >= 0)) {
       tally.update(author, (value) => value + 1, ifAbsent: () => 1);
     }
-    if (tally.isEmpty) {
+    if (tally.isEmpty) return const [];
+    final highScore = tally.values.reduce((a, b) => a > b ? a : b);
+    return tally.entries
+        .where((entry) => entry.value == highScore)
+        .map((e) => e.key)
+        .toList();
+  }
+
+  /// Everyone who scored this round. [roundWinner] is only the first of them.
+  List<int> get roundWinners {
+    final winner = roundWinner;
+    if (winner == null) return const [];
+    final leaders = _voteLeaders();
+    return leaders.isEmpty || kind == GameKind.judgeALot
+        ? [winner]
+        : (leaders..sort());
+  }
+
+  void _finishVoting() {
+    final winners = _voteLeaders();
+    if (winners.isEmpty) {
       roundWinner = null;
       stage = GameStage.roundResult;
       return;
     }
-    final highScore = tally.values.reduce((a, b) => a > b ? a : b);
-    final winners = tally.entries
-        .where((entry) => entry.value == highScore)
-        .map((e) => e.key)
-        .toList();
     if (kind == GameKind.judgeALot && winners.length > 1) {
       decisionCandidates
         ..clear()

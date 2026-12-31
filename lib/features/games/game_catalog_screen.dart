@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_routes.dart';
+import '../../app/online_entry.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/main_navigation_bar.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import '../online/online_services.dart';
+import 'game_art.dart';
 
 class GameSummary {
   const GameSummary({
@@ -13,14 +14,18 @@ class GameSummary {
     required this.description,
     required this.tagline,
     required this.icon,
-    required this.accent,
+    required this.art,
+    required this.tile,
   });
 
   final String name;
   final String description;
   final String tagline;
   final IconData icon;
-  final Color accent;
+
+  /// The game's character, drawn by tools/branding/generate.py.
+  final String art;
+  final Color tile;
 }
 
 const bopBopGames = <GameSummary>[
@@ -30,7 +35,8 @@ const bopBopGames = <GameSummary>[
     description:
         'Bring a silly everyday case and let the room deliver a playful verdict.',
     icon: Icons.gavel_rounded,
-    accent: AppColors.coral,
+    art: 'assets/games/judge_a_lot.png',
+    tile: AppColors.coralTile,
   ),
   GameSummary(
     name: 'Wrongos',
@@ -38,7 +44,8 @@ const bopBopGames = <GameSummary>[
     description:
         'Give the funniest deliberately wrong answer to an ordinary question.',
     icon: Icons.edit_note_rounded,
-    accent: AppColors.mango,
+    art: 'assets/games/wrongos.png',
+    tile: AppColors.mangoTile,
   ),
   GameSummary(
     name: 'Slang Clash',
@@ -46,7 +53,8 @@ const bopBopGames = <GameSummary>[
     description:
         'Guess slang, idioms and expressions across eras and cultures.',
     icon: Icons.forum_rounded,
-    accent: AppColors.sky,
+    art: 'assets/games/slang_clash.png',
+    tile: AppColors.skyTile,
   ),
   GameSummary(
     name: 'Roast-a-Thing',
@@ -54,7 +62,8 @@ const bopBopGames = <GameSummary>[
     description:
         'Write playful one-liners about fictional everyday objects and vote for a favorite.',
     icon: Icons.breakfast_dining_rounded,
-    accent: AppColors.mint,
+    art: 'assets/games/roast_a_thing.png',
+    tile: AppColors.mintTile,
   ),
 ];
 
@@ -66,14 +75,14 @@ class GameCatalogScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Pick a game')),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: AppSpacing.page(context),
         children: [
           Text(
             'Four ways to get the laughs going.',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.md),
-          if (OnlineScope.of(context) != null) ...[
+          if (OnlineEntry.available(context)) ...[
             AppCard(
               onTap: () => Navigator.of(context).pushNamed(AppRoutes.online),
               child: const Row(
@@ -115,11 +124,7 @@ class _GameCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: game.accent.withValues(alpha: 0.14),
-              child: Icon(game.icon, color: game.accent, size: 28),
-            ),
+            GameArt(game: game, size: 76),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(

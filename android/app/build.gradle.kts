@@ -7,11 +7,31 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The owner's upload key, described in android/key.properties. That file and the
-// key stay out of Git. Without it, release builds are signed with the debug key:
-// fine for trying a release build here, and refused by Google Play.
-val uploadKey = Properties().apply {
+// The owner's upload key. It and its passwords stay out of Git: each value comes
+// from an environment variable, or else from android/key.properties, which Git
+// ignores. See docs/releases/ANDROID_SIGNING.md. Without a key, release builds are
+// left unsigned. They are never signed with the debug key.
+val keyProperties = Properties().apply {
     rootProject.file("key.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val uploadKey = mapOf(
+    "storeFile" to "BOPBOP_STORE_FILE",
+    "storePassword" to "BOPBOP_STORE_PASSWORD",
+    "keyAlias" to "BOPBOP_KEY_ALIAS",
+    "keyPassword" to "BOPBOP_KEY_PASSWORD",
+).mapValues { (name, variable) ->
+    (providers.environmentVariable(variable).orNull ?: keyProperties.getProperty(name)).orEmpty()
+}
+val hasUploadKey = uploadKey.values.any { it.isNotBlank() }
+if (hasUploadKey) {
+    // Name what is wrong, but never print a value.
+    val missing = uploadKey.filterValues { it.isBlank() }.keys
+    if (missing.isNotEmpty()) throw GradleException("The upload key is incomplete. Missing: $missing")
+    val store = file(uploadKey.getValue("storeFile"))
+    if (!store.isFile) throw GradleException("storeFile does not point to an existing file.")
+    if (store.name == "debug.keystore" || uploadKey["keyAlias"].equals("androiddebugkey", ignoreCase = true)) {
+        throw GradleException("The Android debug key must not sign a release.")
+    }
 }
 
 android {
@@ -35,19 +55,19 @@ android {
     }
 
     signingConfigs {
-        if (!uploadKey.isEmpty) {
+        if (hasUploadKey) {
             create("upload") {
-                storeFile = file(uploadKey.getProperty("storeFile"))
-                storePassword = uploadKey.getProperty("storePassword")
-                keyAlias = uploadKey.getProperty("keyAlias")
-                keyPassword = uploadKey.getProperty("keyPassword")
+                storeFile = file(uploadKey.getValue("storeFile"))
+                storePassword = uploadKey.getValue("storePassword")
+                keyAlias = uploadKey.getValue("keyAlias")
+                keyPassword = uploadKey.getValue("keyPassword")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("upload")
         }
     }
 }

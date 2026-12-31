@@ -1,48 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../../shared/widgets/bop_mascot.dart';
 import '../../theme/app_spacing.dart';
 
-class SplashScreen extends StatefulWidget {
+/// Follows Android's own splash screen: same background, with the mascot in the
+/// same place and size, so nothing jumps while saved settings load.
+class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      body: Center(
+      body: SizedBox.expand(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            CircleAvatar(
-              radius: 42,
-              backgroundColor: colors.primaryContainer,
-              child: Icon(
-                Icons.sentiment_very_satisfied_rounded,
-                color: colors.onPrimaryContainer,
-                size: 46,
+            const Spacer(),
+            const BopMascot(size: 192),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Text(
+                      'BopBop',
+                      style: text.displaySmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Play. Laugh. Repeat.',
+                      style: text.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              'BopBop',
-              style: Theme.of(
-                context,
-              ).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'Play. Laugh. Repeat.',
-              style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
         ),

@@ -13,7 +13,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Player profile')),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: AppSpacing.page(context),
         children: [
           AppCard(
             child: Column(
@@ -36,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Profile details and progress are not stored yet in this foundation build.',
+                  'BopBop has no accounts. Names, answers and scores are not saved.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -65,6 +65,13 @@ class ProfileScreen extends StatelessWidget {
             title: const Text('Privacy policy'),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => Navigator.pushNamed(context, AppRoutes.privacy),
+          ),
+          ListTile(
+            leading: const Icon(Icons.description_outlined),
+            title: const Text('Open-source licenses'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () =>
+                showLicensePage(context: context, applicationName: 'BopBop'),
           ),
         ],
       ),

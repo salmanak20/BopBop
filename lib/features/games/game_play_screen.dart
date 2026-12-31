@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import '../../shared/widgets/app_button.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../theme/app_spacing.dart';
+import 'game_art.dart';
 import 'game_catalog_screen.dart';
 import 'content_safety.dart';
 import 'game_session.dart';
+import 'game_text_field.dart';
+import 'game_turn.dart';
 
 class GamePlayScreen extends StatefulWidget {
   const GamePlayScreen({required this.game, super.key});
@@ -25,6 +28,8 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   bool _showSetup = false;
   bool _solo = false;
   String? _error;
+  String? _notice;
+  final _scroll = ScrollController();
 
   GameKind get _kind => switch (widget.game.name) {
     'Judge-a-Lot' => GameKind.judgeALot,
@@ -39,6 +44,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
       controller.dispose();
     }
     _answerController.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -60,15 +66,64 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     setState(() {});
   }
 
+  /// Changes with every turn, stage and round, but not with a report.
+  String get _turn {
+    final session = _session;
+    if (session == null) return 'setup $_showSetup';
+    return '${identityHashCode(session)} ${session.roundIndex} ${session.stage.name} '
+        '${session.submissions.length} ${session.votes.length}';
+  }
+
+  /// Whether leaving now would lose answers or scores.
+  bool get _inProgress =>
+      _session != null && _session!.stage != GameStage.complete;
+
+  Future<void> _confirmLeave() async {
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Leave this game?'),
+        content: const Text(
+          'The answers and scores of this game will be lost.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Keep playing'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Leave'),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) Navigator.of(context).pop();
+  }
+
+  /// A turn's title: spoken when it appears, and a stop for heading navigation.
+  Widget _heading(String text, TextStyle? style, {TextAlign? align}) =>
+      Semantics(
+        header: true,
+        liveRegion: true,
+        child: Text(text, style: style, textAlign: align),
+      );
+
   void _act(VoidCallback action) {
+    final before = _turn;
     try {
       action();
       _error = null;
+      _notice = null;
     } on Object catch (error) {
       _error = error
           .toString()
           .replaceFirst('Bad state: ', '')
           .replaceFirst('Invalid argument(s): ', '');
+    }
+    // A new turn, or an error shown above it, starts at the top.
+    if ((_turn != before || _error != null) && _scroll.hasClients) {
+      _scroll.jumpTo(0);
     }
     setState(() {});
   }
@@ -89,11 +144,16 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   @override
   Widget build(BuildContext context) {
     final session = _session;
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.game.name)),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
+    return PopScope(
+      canPop: !_inProgress,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _confirmLeave();
+      },
+      child: Scaffold(
+        appBar: AppBar(title: Text(widget.game.name)),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            controller: _scroll,
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Center(
               child: ConstrainedBox(
@@ -114,13 +174,18 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
                         ),
                       ),
                     ],
+                    if (_notice != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Semantics(liveRegion: true, child: Text(_notice!)),
+                    ],
                     const SizedBox(height: AppSpacing.md),
-                    if (session == null && !_showSetup)
-                      _intro(context)
-                    else if (session == null)
-                      _setup(context)
+                    if (session == null)
+                      _showSetup ? _setup(context) : _intro(context)
                     else
-                      _stageView(context, session),
+                      GameTurn(
+                        key: ValueKey(_turn),
+                        child: _stageView(context, session),
+                      ),
                   ],
                 ),
               ),
@@ -134,7 +199,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   Widget _intro(BuildContext context) {
     final instructions = switch (_kind) {
       GameKind.judgeALot =>
-        'Take turns as the judge. Everyone else writes a short argument; the judge picks the winning case. It is all pretend and never legal advice.',
+        'Everyone writes a short argument, then votes for a favorite. You cannot vote for your own. The judge changes every round and breaks ties. It is all pretend and never legal advice.',
       GameKind.wrongos =>
         'Write a silly, deliberately incorrect answer. Pass the device so everyone can submit, then vote for a favorite. You cannot vote for your own answer.',
       GameKind.slangClash =>
@@ -145,7 +210,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Icon(widget.game.icon, size: 48, color: widget.game.accent),
+        Center(child: GameArt(game: widget.game, size: 88)),
         const SizedBox(height: AppSpacing.sm),
         Text(
           widget.game.tagline,
@@ -180,9 +245,9 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
+        _heading(
           _solo ? 'Solo player' : 'Who is playing?',
-          style: Theme.of(context).textTheme.headlineSmall,
+          Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
@@ -200,11 +265,12 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
                 child: TextField(
                   controller: _nameControllers[i],
                   textCapitalization: TextCapitalization.words,
-                  maxLength: 20,
+                  inputFormatters: const [GameTextLimit(20)],
+                  textInputAction: TextInputAction.next,
+                  enableIMEPersonalizedLearning: false,
                   decoration: InputDecoration(
                     labelText: 'Player ${i + 1}',
                     hintText: 'Enter a nickname',
-                    counterText: '',
                   ),
                 ),
               ),
@@ -281,9 +347,9 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
         children: [
           _prompt(session),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          _heading(
             '${session.players[player].name}, choose one:',
-            style: Theme.of(context).textTheme.titleLarge,
+            Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < session.prompt.choices.length; i++) ...[
@@ -302,12 +368,18 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
         children: [
           _prompt(session),
           const SizedBox(height: AppSpacing.md),
-          const Text('Choose the best playful answer to earn a point.'),
-          for (var i = 0; i < session.prompt.choices.length; i++)
+          _heading(
+            'Choose the best playful answer to earn a point.',
+            Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          for (var i = 0; i < session.prompt.choices.length; i++) ...[
             AppButton(
               label: session.prompt.choices[i],
               onPressed: () => _act(() => session.answerSolo(i)),
             ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
         ],
       );
     }
@@ -325,21 +397,12 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
             'Judge: ${session.players[session.judgeIndex].name}',
             style: Theme.of(context).textTheme.titleMedium,
           ),
-        Text(
+        _heading(
           '${session.players[player].name} · $role',
-          style: Theme.of(context).textTheme.titleLarge,
+          Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: AppSpacing.sm),
-        TextField(
-          controller: _answerController,
-          maxLength: 140,
-          maxLines: 3,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Your short answer',
-            hintText: 'Keep it playful and kind.',
-          ),
-        ),
+        GameAnswerField(controller: _answerController),
         const SizedBox(height: AppSpacing.sm),
         AppButton(
           label: 'Submit answer',
@@ -373,15 +436,16 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     children: [
       _prompt(session),
       const SizedBox(height: AppSpacing.md),
-      Text(
+      _heading(
         '${session.players[session.judgeIndex].name}, break the vote tie:',
-        style: Theme.of(context).textTheme.titleLarge,
+        Theme.of(context).textTheme.titleLarge,
       ),
       const SizedBox(height: AppSpacing.md),
       for (final author in session.decisionCandidates) ...[
         AppButton(
-          label:
-              '${session.players[author].name}: ${session.submissions[author]}',
+          label: session.hiddenAuthors.contains(author)
+              ? '${session.players[author].name}: reported entry, hidden'
+              : '${session.players[author].name}: ${session.submissions[author]}',
           onPressed: () => _act(() => session.chooseJudgeWinner(author)),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -399,9 +463,9 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
       children: [
         _prompt(session),
         const SizedBox(height: AppSpacing.md),
-        Text(
+        _heading(
           '${session.players[voter].name}, pick your favorite',
-          style: Theme.of(context).textTheme.titleLarge,
+          Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: AppSpacing.sm),
         const Text(
@@ -416,22 +480,26 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
             (author) =>
                 session.reports.isHidden(session.reportIdForAuthor(author)),
           ))
-            Row(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    'Reported entry from ${session.players[author].name}',
-                  ),
-                ),
-                TextButton(
-                  onPressed: () =>
-                      _act(() => session.reviewReport(author, remove: false)),
-                  child: const Text('Dismiss'),
-                ),
-                TextButton(
-                  onPressed: () =>
-                      _act(() => session.reviewReport(author, remove: true)),
-                  child: const Text('Remove'),
+                const SizedBox(height: AppSpacing.sm),
+                Text('Reported entry from ${session.players[author].name}'),
+                Wrap(
+                  children: [
+                    TextButton(
+                      onPressed: () => _act(
+                        () => session.reviewReport(author, remove: false),
+                      ),
+                      child: const Text('Dismiss'),
+                    ),
+                    TextButton(
+                      onPressed: () => _act(
+                        () => session.reviewReport(author, remove: true),
+                      ),
+                      child: const Text('Remove'),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -457,6 +525,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
               ),
             ],
           ),
+          const SizedBox(height: AppSpacing.sm),
         ],
         if (session.answerAuthors
             .where(
@@ -477,36 +546,58 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Report this entry'),
-        content: const Text(
-          'Reports are stored only for this session on this device. They are not sent to a moderation team.',
+        scrollable: true, // Every reason stays reachable with large text.
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Reports are stored only for this session on this device. They are not sent to a moderation team.',
+            ),
+            for (final category in ReportCategory.values)
+              TextButton(
+                onPressed: () => Navigator.pop(context, category),
+                child: Text(switch (category) {
+                  ReportCategory.harassment => 'Harassment',
+                  ReportCategory.hate => 'Hate',
+                  ReportCategory.threat => 'Threat',
+                  ReportCategory.sexual => 'Sexual content',
+                  ReportCategory.personalInfo => 'Personal information',
+                  ReportCategory.other => 'Other',
+                }),
+              ),
+          ],
         ),
         actions: [
-          for (final category in ReportCategory.values)
-            TextButton(
-              onPressed: () => Navigator.pop(context, category),
-              child: Text(category.name),
-            ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
         ],
       ),
     );
     if (category == null || !mounted) return;
     final added = session.reportSubmission(author, category);
-    setState(
-      () => _error = added
+    setState(() {
+      _error = null;
+      _notice = added
           ? 'Entry reported and hidden pending host review.'
-          : 'This entry was already reported.',
-    );
+          : 'This entry was already reported.';
+    });
   }
 
   Widget _roundResult(BuildContext context, GameSession session) {
-    final winner = session.roundWinner;
+    final winners = [
+      for (final winner in session.roundWinners) session.players[winner].name,
+    ];
     final headline = session.isSlang
         ? (session.slangAnswerWasCorrect == true
               ? 'That is right!'
               : 'Not quite this time.')
-        : winner == null
+        : winners.isEmpty
         ? 'Round complete'
-        : '${session.players[winner].name} wins this round!';
+        : winners.length == 1
+        ? '${winners.single} wins this round!'
+        : '${winners.take(winners.length - 1).join(', ')} and ${winners.last} tie this round!';
     final detail = session.isSlang
         ? '“${session.prompt.choices[session.prompt.answerIndex!]}” is the intended meaning. ${_explanation(session.prompt.text)}'
         : 'Scores: ${_scoreLine(session)}';
@@ -516,10 +607,10 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
         AppCard(
           child: Column(
             children: [
-              Text(
+              _heading(
                 headline,
-                style: Theme.of(context).textTheme.headlineSmall,
-                textAlign: TextAlign.center,
+                Theme.of(context).textTheme.headlineSmall,
+                align: TextAlign.center,
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(detail, textAlign: TextAlign.center),
@@ -560,19 +651,23 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
       AppCard(
         child: Column(
           children: [
-            Text(
+            _heading(
               session.overallWinners.length == 1
                   ? '${session.players[session.overallWinners.first].name} wins!'
                   : 'It is a tie!',
-              style: Theme.of(context).textTheme.headlineMedium,
-              textAlign: TextAlign.center,
+              Theme.of(context).textTheme.headlineMedium,
+              align: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.md),
             for (var i = 0; i < session.players.length; i++)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(session.players[i].name),
-                trailing: Text('${session.scores[i]} pts'),
+                trailing: Text(
+                  session.scores[i] == 1
+                      ? '1 point'
+                      : '${session.scores[i]} points',
+                ),
               ),
           ],
         ),

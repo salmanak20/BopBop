@@ -8,21 +8,20 @@ import '../features/games/game_play_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/onboarding/splash_screen.dart';
-import '../features/online/online_screen.dart';
-import '../features/online/online_services.dart';
 import '../features/privacy/privacy_policy_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../theme/app_theme.dart';
 import 'app_routes.dart';
+import 'online_entry.dart';
 
 class BopBopApp extends StatefulWidget {
-  const BopBopApp({super.key, this.preferences, this.onlineServices});
+  const BopBopApp({super.key, this.preferences, this.onlineScreen});
 
   final PreferenceStore? preferences;
 
-  /// Null when this build has no backend; online play is then not offered.
-  final OnlineServicesLoader? onlineServices;
+  /// Null in the Play Store app; online play is then not offered.
+  final WidgetBuilder? onlineScreen;
 
   @override
   State<BopBopApp> createState() => _BopBopAppState();
@@ -73,8 +72,8 @@ class _BopBopAppState extends State<BopBopApp> {
 
   @override
   Widget build(BuildContext context) {
-    return OnlineScope(
-      loader: widget.onlineServices,
+    return OnlineEntry(
+      screen: widget.onlineScreen,
       child: MaterialApp(
         title: 'BopBop',
         debugShowCheckedModeBanner: false,
@@ -96,8 +95,7 @@ class _BopBopAppState extends State<BopBopApp> {
         routes: {
           AppRoutes.home: (_) => const HomeScreen(),
           AppRoutes.games: (_) => const GameCatalogScreen(),
-          if (widget.onlineServices != null)
-            AppRoutes.online: (_) => const OnlineScreen(),
+          AppRoutes.online: ?widget.onlineScreen,
           AppRoutes.privacy: (_) => const PrivacyPolicyScreen(),
           AppRoutes.profile: (_) => const ProfileScreen(),
           AppRoutes.settings: (_) => SettingsScreen(

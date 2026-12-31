@@ -5,6 +5,10 @@ All notable project changes are recorded here. This project has not released sof
 ## [Unreleased]
 
 ### Added
+- BopBop's own artwork: a mascot, a character for each game, an adaptive and themed launcher icon, and a matching splash screen. `tools/branding/generate.py` draws all of it.
+- A question before leaving a game in progress, readable report reasons with a Cancel button, and an open-source licenses page.
+- `tools/verify_release.mjs`, which inspects a built release bundle.
+- Phase 6 documents for the offline release: store listing draft, privacy facts, signing guide and phone test procedure.
 - Privacy policy screen, opened from Settings and Profile and readable offline. It is marked as a draft until the owner's details are filled in.
 - In online games, the host can skip a disconnected player for one round.
 - Online safety reminder before entering a room, confirmation before ending a game or removing a player, and accessibility tests for the main and online screens.
@@ -20,6 +24,10 @@ All notable project changes are recorded here. This project has not released sof
 - Phase 2 implementation and limitations report.
 
 ### Changed
+- Release builds are left unsigned without the owner's upload key. They used to fall back to the debug key. The key can also come from environment variables.
+- Nothing reachable from the Play Store app imports online code any more. The online test app has its own name and application ID.
+- Gradle uses at most 2 GB of memory, so Android builds fit a computer with 8 GB.
+- Settings and Profile no longer show placeholder text or a switch that did nothing.
 - Online games go on when a player leaves, instead of being cancelled. A game still ends when fewer than two players remain.
 - The main app no longer contains any Firebase code or asks for internet access. Online play is a separate project in `online/`, built with `tools/online_android.mjs`.
 - Release builds use an upload key from `android/key.properties` when present. Android backups are off.
@@ -27,6 +35,14 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- Judge-a-Lot's instructions described different rules from the ones the game uses.
+- A tied round names everyone who scored, not only the first player.
+- A quick double tap no longer answers or votes for the next player.
+- The answer and nickname fields no longer accept emoji text that is then refused as too long.
+- A reported entry stays hidden when the judge breaks a tie.
+- Each turn starts at the top of the screen, and screen readers are told about new turns and results.
+- Dialog buttons have enough contrast, and every report reason can be reached with large text.
+- Switching tabs no longer piles up screens behind the Back button.
 - The text filter no longer refuses ordinary phrases such as "grapes", "spicy", "this picture" and "finish it", online or offline.
 - Long answers are shown in full on voting buttons, online and offline.
 - Online rooms no longer sit on old information when live updates never start.

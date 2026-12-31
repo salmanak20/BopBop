@@ -1,5 +1,7 @@
 # Brand guidelines (proposed)
 
+> **Implemented in Phase 6, 2026-12-31:** the mascot, one character per game, the launcher icon and the splash screen, all original and drawn by `tools/branding/generate.py`. In the app, the bright game colors below are used only as tiles behind the characters, never for text. Trademark clearance is still open.
+
 ## Identity
 Name **BopBop** is a fixed product decision. Tagline: **Play. Laugh. Repeat.** Personality: funny, friendly, energetic, creative, intergenerational, premium but approachable. No legal, domain, store listing, handle or trademark clearance is implied; exact-name search is incomplete and requires counsel and registrar/store checks.
 

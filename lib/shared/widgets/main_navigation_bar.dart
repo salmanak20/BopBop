@@ -17,8 +17,15 @@ class MainNavigationBar extends StatelessWidget {
           1 => AppRoutes.games,
           _ => AppRoutes.profile,
         };
-        if (index != selectedIndex)
-          Navigator.of(context).pushReplacementNamed(route);
+        if (index == selectedIndex) return;
+        // Home is always the first screen. Going back to it, instead of opening
+        // another, keeps the system Back button from walking through old tabs.
+        final navigator = Navigator.of(context);
+        if (route == AppRoutes.home) {
+          navigator.popUntil((route) => route.isFirst);
+        } else {
+          navigator.pushNamedAndRemoveUntil(route, (route) => route.isFirst);
+        }
       },
       destinations: const [
         NavigationDestination(
