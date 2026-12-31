@@ -1,5 +1,23 @@
 # Phase 3 moderation architecture proposal
 
+## Status after Phase 5
+
+| Part | Status |
+|---|---|
+| Report an answer or nickname; duplicates merged; server copies the reported text | Emulator-tested |
+| Reported answer hidden for the reporter | Emulator-tested |
+| Block, enforced on later joins in both directions | Emulator-tested |
+| Host removes a member, who cannot return | Emulator-tested |
+| Moderator queue; dismiss, remove an answer, replace a nickname, suspend up to 30 days | Emulator-tested, no screen |
+| Report an answer whose author has left the game | Emulator-tested |
+| Moderator access from an administrator-set claim only, never a stored role | Emulator-tested |
+| Moderator second factor | Implemented; unit-checked only, no real second-factor sign-in |
+| Append-only decision record | Emulator-tested |
+| Automatic hiding for everyone after a report | Planned |
+| Appeals, staffing, response targets, retention | Blocked: needs decisions. See [launch readiness](../security/ONLINE_LAUNCH_READINESS.md) |
+
+The rest of this page is the original proposal. Its closing statements that no queue or endpoints exist are out of date.
+
 The Phase 2 report manager is an in-memory local prototype. Production reports must be written to a durable backend; local hiding is a responsiveness affordance only.
 
 ## Flow
@@ -20,3 +38,7 @@ Harassment/bullying, hate/discrimination, threat/violence, sexual content, perso
 Per-user/device/IP limits, duplicate suppression, suspicious-report detection, bounded optional context, strict room/content reference checks, moderator MFA, audited access, separation of moderator and app identities, alerting and incident escalation. No unmoderated content is exposed through a public feed; rooms remain private. Client-only filter, client role fields, and hiding a row do not satisfy server moderation.
 
 No persistent queue, block endpoint, moderator tools, response operation or service exists yet.
+
+## Online moderation implementation status
+
+Firebase rules deny client writes to report/moderation documents. The local Functions POC currently provides no report, block, member-removal, moderator-decision, or audit RPC. No role is sourced from a client profile, but that is because moderator operations do not exist. Do not represent the moderation foundation as operational; server-owned moderator identity/MFA, report deduplication, retention, escalation, privacy controls and audit tests remain required.

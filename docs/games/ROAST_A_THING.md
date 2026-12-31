@@ -12,3 +12,7 @@ To keep Phase 2 offline and avoid unapproved AI/image processing, the app does n
 **Confirmed:** multiplayer is limited to fictional inanimate-object prompts, one bounded/safety-checked roast per player, one vote for another visible entry, no self-voting, and one point for every tied top-vote author. Solo awards one completion point for a valid roast; it is not a quality judgment.
 
 The Dart engine reuses the existing voting/scoring rules and validates identity, phase, duplicate actions, versions and idempotency. Unresolved: moderation/removal during a live round, skip/disconnect behavior, image consent/retention if photos are added, and solo points in multiplayer score tables.
+
+## Online play (Phase 4)
+
+Playable in private online rooms on the local emulators; not deployed. The [online multiplayer rules](MULTIPLAYER_RULES.md) cover the skip, disconnect, removal and completion questions listed above. The owner approved playing on after someone leaves; the others still await product approval.

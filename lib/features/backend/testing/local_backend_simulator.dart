@@ -25,6 +25,9 @@ class LocalBackendSimulator
   }
 
   @override
+  Future<AuthIdentity?> restoreSession() async => _identity;
+
+  @override
   Future<AuthIdentity> continueAsGuest() async {
     final identity = AuthIdentity(
       userId: 'local-user-${++_userSequence}',
@@ -83,7 +86,10 @@ class LocalBackendSimulator
   }
 
   @override
-  Future<RoomSnapshot> createRoom({required String alias}) async {
+  Future<RoomSnapshot> createRoom({
+    required String alias,
+    String? idempotencyKey,
+  }) async {
     final identity = _requireIdentity();
     _validateAlias(alias);
     final code = RoomCode(_roomCode(++_roomSequence));
@@ -107,6 +113,7 @@ class LocalBackendSimulator
   Future<RoomSnapshot> joinRoom({
     required RoomCode code,
     required String alias,
+    String? idempotencyKey,
   }) async {
     final identity = _requireIdentity();
     _validateAlias(alias);
@@ -128,6 +135,16 @@ class LocalBackendSimulator
       connected: true,
     );
     return room.publish();
+  }
+
+  @override
+  Future<RoomSnapshot> fetchRoom(String roomId) async =>
+      _roomForMember(roomId).snapshot;
+
+  @override
+  Future<bool> commandCommitted(String idempotencyKey) async {
+    final receiptKey = '${_requireIdentity().userId}:$idempotencyKey';
+    return _rooms.values.any((room) => room.receipts.containsKey(receiptKey));
   }
 
   @override
@@ -191,6 +208,10 @@ class LocalBackendSimulator
       case RoomCommandType.startRound:
       case RoomCommandType.submitAnswer:
       case RoomCommandType.castVote:
+      case RoomCommandType.judgeDecision:
+      case RoomCommandType.removeMember:
+      case RoomCommandType.skipPlayer:
+      case RoomCommandType.endGame:
       case RoomCommandType.submit:
       case RoomCommandType.vote:
       case RoomCommandType.finalizeScores:

@@ -1,0 +1,42 @@
+rules_version = '2';
+// Deny by default. Game state is written only by trusted Functions, which use
+// the Admin SDK and bypass these rules. Clients get two narrow permissions:
+// read the sanitized view of a room they belong to, and record their own
+// presence heartbeat there.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function uid() { return request.auth.uid; }
+    function isRoomMember(roomId) {
+      return request.auth != null
+        && uid() in get(/databases/$(database)/documents/roomViews/$(roomId)).data.memberUids;
+    }
+
+    match /roomViews/{roomId} {
+      // `get` only: listing would allow room discovery.
+      allow get: if request.auth != null && uid() in resource.data.memberUids;
+
+      match /presence/{memberId} {
+        allow read: if isRoomMember(roomId);
+        // The server creates this document on joining and deletes it on
+        // leaving, so being able to update it proves membership. Do not read
+        // the room view here: commands lock it, which stalls heartbeats.
+        allow update: if request.auth != null
+          && uid() == memberId
+          && request.resource.data.keys().hasOnly(['lastSeen'])
+          && request.resource.data.lastSeen == request.time
+          // The app beats every 30 s. Faster writes only cost money.
+          && request.time > resource.data.lastSeen + duration.value(10, 's');
+      }
+    }
+
+    match /players/{playerId}/blocks/{blockedId} {
+      allow read: if request.auth != null && uid() == playerId;
+    }
+
+    // rooms, roomCodes, rounds, commandReceipts, players, reports,
+    // moderationActions, auditEvents and rateLimits have no client access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

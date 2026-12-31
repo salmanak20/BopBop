@@ -1,5 +1,7 @@
 # Phase 3 schema and API proposal
 
+> **Not what was built.** This is the earlier provider-neutral PostgreSQL proposal. The implemented Firestore collections, callable commands and errors are in the [online backend reference](ONLINE_BACKEND.md).
+
 This is a logical PostgreSQL schema/API proposal, not a migration or deployed service. Exact types, indexing, storage region, retention and provider syntax are pending the approved provider spike.
 
 ## Logical schema
@@ -50,3 +52,9 @@ Clients deduplicate by `eventId`/version, ignore stale events, and refetch a sna
 ## API paths
 
 See [Phase 3 architecture](../phases/phase-3/README.md#proposed-initial-api-surface) for route-by-route semantics. No endpoint currently exists.
+
+## Phase 3G emulator command boundary
+
+The local-only Functions spike implements trusted create/join/room commands with Auth context and Firestore transactions. Direct Firestore document reads and every client write are denied because the room document includes private state; current snapshots are served via membership-checked callable methods. This provides no realtime listener support yet. Provider-neutral Flutter interfaces remain unadapted and their create/join contract lacks request idempotency keys, so the app cannot call this service without a later contract migration.
+
+Command surface is limited to lobby setup, answer/vote for the three specified group games, Judge-a-Lot tie choice, round advance, leave and close. Moderator/report/block/remove operations and game domain parity are still missing. See the Phase 3G emulator evidence and limitations in [POC](../phases/phase-3/POC.md).

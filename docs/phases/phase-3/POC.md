@@ -1,8 +1,17 @@
 # Phase 3 provider proof of concept
 
+> **Historical record.** This page describes the project before the combined Phase 3G + Phase 4 work. For what exists now, see the [Phase 4 report](../phase-4/README.md). Statements below such as "not implemented" or "not selected" were true when written.
+
+> Firebase was chosen for local development on 2026-12-31; the [decision and evidence](../../decisions/ADR-0004-BACKEND-AND-AI.md) are recorded separately. The proof of concept in `tools/backend_poc/firebase` is unchanged and is **not** the current backend. Defects found in it and fixed in `backend/firebase`:
+>
+> - Its room codes are ten hexadecimal characters, which the app's `RoomCode` rejects.
+> - The judge rotates in database key order instead of join order.
+> - Author IDs are sent to every member during voting.
+> - Nothing checked its rules against the Dart engine.
+
 ## Status
 
-**Phase 3D PARTIAL.** The Firebase Auth/Firestore emulator POC passed with tightened deny-by-default room writes. No cloud Firebase project, real credentials, billing account, or network deployment was used. Supabase local integration could not be started: Docker's Linux engine pipe is absent and the Supabase CLI is not installed. A local-only SQL migration and test checklist were reviewed statically, not executed. No system settings, Docker configuration, software installation, or cloud resource was changed. A provider-neutral in-memory simulator covers selected room command behaviors for repeatable Flutter tests; it is not a database or provider emulator.
+**Phase 3G PARTIAL.** The Firebase Auth/Firestore/Functions local POC now includes authenticated transactional room/game commands and emulator checks. No cloud Firebase project, real credentials, billing account, or deployment was used. Supabase local integration could not be started: Docker's Linux engine pipe is absent and the Supabase CLI is not installed. Its local-only SQL migration and test checklist were reviewed statically, not executed. No system settings or Docker configuration was changed. The Dart in-memory simulator remains a separate test layer and is not a provider emulator.
 
 The Firebase check uses Node's built-in `fetch` against local emulators, not the Flutter Firebase SDK. The rules now deny all client room updates and subcollection writes. This verifies a narrow deny-by-default policy and Auth behavior, not trusted command functionality or a production security review.
 
@@ -11,7 +20,7 @@ The Firebase check uses Node's built-in `fetch` against local emulators, not the
 Prerequisites: Node, Java, Firebase CLI 15.18.0. From repository root:
 
 ```powershell
-firebase emulators:exec --only auth,firestore --project demo-bopbop --config tools/backend_poc/firebase/firebase.json "node tools/backend_poc/firebase/poc.mjs"
+firebase emulators:exec --only "auth,firestore" --project demo-bopbop --config tools/backend_poc/firebase/firebase.json "node tools/backend_poc/firebase/poc.mjs"
 ```
 
 This uses the reserved demo project ID `demo-bopbop`, local ports 9198 and 8188, and makes no non-emulator Firebase calls. Port 8080 was already occupied during the first launch; the emulator shut down cleanly and the POC was rerun on free ports. The successful rerun verified:
@@ -132,3 +141,21 @@ No meaningful latency, concurrency, reconnect SLA, load, or cost observations ca
 ## Phase 3B outcome, recommendation and next steps
 
 Phase 3C is **PARTIAL** because Docker's Linux engine and the Supabase CLI are unavailable. The provider comparison is documentation/design plus narrow Firebase emulator evidence, not an equivalent bake-off. Defer production selection. Once local infrastructure is available, execute the prepared Supabase migration/tests and implement the same trusted command scenarios in the Firebase Functions/Firestore POC. Do not provision a paid project or select a production region until privacy/child-audience review, a workload cost model, operational readiness and explicit approval are complete.
+
+## Phase 3G / Phase 4 callable Functions spike (2026-12-07)
+
+Status: **Firebase local callable POC implemented and emulator-tested; production Phase 4 remains PARTIAL.** Local-only Functions package is `tools/backend_poc/firebase/functions` (Node 22 target, firebase-functions 7.4.0, firebase-admin 14.5.1). Dependencies are pinned by package-lock; `npm audit --omit=dev` reported zero vulnerabilities. The emulator host only had Node 26, so it used Node 26 with a runtime mismatch warning; repeat using Node 22 before production review.
+
+Run from the project root after `npm ci` in `tools/backend_poc/firebase/functions`:
+
+```powershell
+firebase emulators:exec --only "auth,firestore,functions" --project demo-bopbop --config tools/backend_poc/firebase/firebase.json "node tools/backend_poc/firebase/poc.mjs"
+```
+
+Implemented callable operations: `createRoom`, `joinRoom`, `applyRoomCommand`, and `getRoomSnapshot`. Authenticated UID comes from callable context. Room creation/join and command state/receipt writes execute inside Firestore transactions. Supported commands include setReady, selectGame, start, submit, vote/skip, rotating Judge-a-Lot tie decision, nextRound, leave, and closeRoom. Online game allowlist excludes Slang Clash. Answer submissions stay hidden in snapshots until answer phase ends. Scores are computed in the callable service from stored votes. Firestore client rules deny all direct room reads/writes and subcollection reads/writes; clients use membership-checked callable snapshots. This deliberately means realtime Firestore client subscriptions are not implemented yet.
+
+Executed emulator cases: anonymous callable denied; direct room creation/read/update and score write denied; authenticated idempotent create/join; sanitized member snapshot; outsider snapshot denied; nonhost game selection denied; simultaneous same-version commands serialize (one succeeds, one conflicts); stale version denied; host/game progression; duplicate vote denied; tied Wrongos score finalized server-side; idempotent command retry returns receipt. This is **Firebase emulator evidence only**. The emulator does not establish production IAM, App Check, rate limits, runtime compatibility, provider costs, latency, deployment, or operational security. The callable Functions source currently duplicates supported rules from Dart rather than compiling/reusing the Dart domain engine; parity tests must guard drift.
+
+Not implemented: Firebase Flutter adapter or online UI; real-time subscription/projection; member removal; disconnect policy; reports, blocks or moderator actions; robust server-side content moderation; rate limiting/App Check; end-game audit history; account deletion/retention; Firebase project, region or production cost decision. No credentials, paid resources, cloud project or deployment were used.
+
+Supabase remains blocked/unexecuted. `docker info` fails because the Linux engine pipe is absent; `supabase` CLI is unavailable. The migration still lacks RPC implementations for full round state, report deduplication and moderator actions. No Supabase RLS/transaction result is claimed. Provider selection is deferred until same-scenario provider evidence, region/privacy review and workload cost analysis are available.

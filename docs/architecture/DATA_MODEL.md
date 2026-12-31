@@ -1,5 +1,7 @@
 # Preliminary data model
 
+> The collections built for online rooms are in the [online backend reference](ONLINE_BACKEND.md#data). Saved progress and RoastJob below remain planned.
+
 | Entity | Minimum fields | Notes |
 |---|---|---|
 | GuestProfile | opaque id, createdAt, progress refs | Device-bound credential; recovery limits explained |

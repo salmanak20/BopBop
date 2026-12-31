@@ -1,0 +1,27 @@
+name: bopbop_online
+description: BopBop with online play. Kept apart so the offline app contains no Firebase code.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  bopbop:
+    path: ..
+  cloud_firestore: ^7.1.0
+  cloud_functions: ^7.0.1
+  firebase_app_check: ^0.5.1
+  firebase_auth: ^7.0.1
+  firebase_core: ^5.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  shared_preferences: ^2.5.5 # For tool/online_check.dart.
+
+flutter:
+  uses-material-design: true

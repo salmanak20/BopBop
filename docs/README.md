@@ -3,13 +3,13 @@
 ## Product
 - [PRD](product/PRD.md) · [MVP scope](product/MVP_SCOPE.md) · [Brand](product/BRAND_GUIDELINES.md) · [Game catalog](product/GAME_CATALOG.md) · [Journeys](product/USER_JOURNEYS.md)
 ## Architecture
-- [System](architecture/SYSTEM_OVERVIEW.md) · [Mobile](architecture/MOBILE_ARCHITECTURE.md) · [Backend](architecture/BACKEND_ARCHITECTURE.md) · [Game modules](architecture/GAME_MODULE_ARCHITECTURE.md) · [Data model](architecture/DATA_MODEL.md)
+- [System](architecture/SYSTEM_OVERVIEW.md) · [Mobile](architecture/MOBILE_ARCHITECTURE.md) · [Backend](architecture/BACKEND_ARCHITECTURE.md) · [Game modules](architecture/GAME_MODULE_ARCHITECTURE.md) · [Data model](architecture/DATA_MODEL.md) · [Online backend reference](architecture/ONLINE_BACKEND.md) · [Backend setup](../backend/firebase/README.md)
 ## Design and games
-- [Navigation](design/NAVIGATION.md) · [Screens](design/SCREEN_SPECIFICATIONS.md) · [Judge-a-Lot](games/JUDGE_A_LOT.md) · [Wrongos](games/WRONGOS.md) · [Slang Clash](games/SLANG_CLASH.md) · [Roast-a-Thing](games/ROAST_A_THING.md)
+- [Navigation](design/NAVIGATION.md) · [Screens](design/SCREEN_SPECIFICATIONS.md) · [Judge-a-Lot](games/JUDGE_A_LOT.md) · [Wrongos](games/WRONGOS.md) · [Slang Clash](games/SLANG_CLASH.md) · [Roast-a-Thing](games/ROAST_A_THING.md) · [Online multiplayer rules](games/MULTIPLAYER_RULES.md)
 ## Safety and research
-- [Data inventory](security/PRIVACY_DATA_INVENTORY.md) · [Safety](security/SAFETY_AND_MODERATION.md) · [Threat model](security/THREAT_MODEL.md) · [Google Play policy research](research/APP_STORE_POLICY_RESEARCH.md) · [Android-first release strategy](research/RELEASE_STRATEGY.md) · [Technology evaluation](research/TECHNOLOGY_EVALUATION.md) · [AI evaluation](research/AI_PROVIDER_EVALUATION.md)
+- [Data inventory](security/PRIVACY_DATA_INVENTORY.md) · [Safety](security/SAFETY_AND_MODERATION.md) · [Threat model](security/THREAT_MODEL.md) · [Online launch readiness](security/ONLINE_LAUNCH_READINESS.md) · [Child safety and privacy assessment](security/CHILD_SAFETY_AND_PRIVACY_ASSESSMENT.md) · [Privacy policy draft](legal/PRIVACY_POLICY_DRAFT.md) · [Google Play policy research](research/APP_STORE_POLICY_RESEARCH.md) · [Android-first release strategy](research/RELEASE_STRATEGY.md) · [Technology evaluation](research/TECHNOLOGY_EVALUATION.md) · [AI evaluation](research/AI_PROVIDER_EVALUATION.md)
 ## Decisions and delivery
-- [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase 1 report](phases/phase-1/README.md) · [Phase 2 report](phases/phase-2/README.md) · [Phase 3 backend foundation](phases/phase-3/README.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
+- [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase 1 report](phases/phase-1/README.md) · [Phase 2 report](phases/phase-2/README.md) · [Phase 3 backend foundation](phases/phase-3/README.md) · [Phase 4 online multiplayer](phases/phase-4/README.md) · [Phase 5 hardening](phases/phase-5/README.md) · [Device test plan](phases/phase-5/DEVICE_TEST_PLAN.md) · [Play Store checklist](phases/phase-5/PLAY_STORE_CHECKLIST.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
 
 ## Application implementation
 - Flutter source: `lib/` · widget tests: `test/` · package manifest: `pubspec.yaml`

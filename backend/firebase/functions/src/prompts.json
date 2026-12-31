@@ -1,0 +1,17 @@
+{
+  "judgeALot": [
+    "The last slice of pizza was saved for later, but someone ate it. Who owes the room an apology?",
+    "A blanket fort has a strict “no grown-ups” sign. Is that fair?",
+    "Someone says “I’m five minutes away” while still at home. What is the verdict?"
+  ],
+  "wrongos": [
+    "What is the moon made of? Pick the most gloriously wrong answer.",
+    "What should you bring to a very rainy picnic?",
+    "What is the most useful thing a penguin could keep in a backpack?"
+  ],
+  "roastAThing": [
+    "Roast this fictional object: a very dramatic sock that lost its partner.",
+    "Roast this fictional object: a mug that insists it is a fancy vase.",
+    "Roast this fictional object: a tiny umbrella with a huge ego."
+  ]
+}

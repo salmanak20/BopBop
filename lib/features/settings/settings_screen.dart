@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/app_routes.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/main_navigation_bar.dart';
 import '../../theme/app_spacing.dart';
@@ -73,13 +74,12 @@ class SettingsScreen extends StatelessWidget {
             'Privacy & support',
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          const ListTile(
+          ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.privacy_tip_outlined),
-            title: Text('Privacy policy'),
-            subtitle: Text(
-              'A public policy link will be added before release.',
-            ),
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('Privacy policy'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.privacy),
           ),
           const ListTile(
             contentPadding: EdgeInsets.zero,

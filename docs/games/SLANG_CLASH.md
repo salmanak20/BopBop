@@ -12,3 +12,7 @@ Solo or pass-and-play supports 1–8 distinct nicknames. Three rounds show autho
 **Confirmed:** an authored quiz choice earns one point only when it matches the keyed intended answer; incorrect answers earn none, and an explanation follows. The Dart engine supports solo quiz answers with actor identity, phase, version and idempotency validation.
 
 **Unresolved:** the specification says solo or pass-and-play, not online multiplayer. It does not define simultaneous answers, shared round completion, team aggregation, answer visibility, tie handling or regional alternate meanings. The engine rejects multiplayer Slang Clash sessions instead of inventing those rules. Editorial alternate-answer review remains open.
+
+## Online play (Phase 4)
+
+Slang Clash is **not available online**; the backend refuses it. See [online multiplayer rules](MULTIPLAYER_RULES.md).

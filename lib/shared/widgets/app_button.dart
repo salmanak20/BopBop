@@ -19,17 +19,16 @@ class AppButton extends StatelessWidget {
       children: [
         if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
         Expanded(
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(label, textAlign: TextAlign.center),
           ),
         ),
       ],
     );
-    return SizedBox(
-      height: 52,
+    // Grows with its label: some are whole answers, or enlarged text.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
       child: FilledButton(onPressed: onPressed, child: child),
     );
   }

@@ -1,5 +1,9 @@
 # Supabase local evaluation (not initialized)
 
+> **Update, 2026-12-31.** The SQL draft has now run on a throwaway local PostgreSQL 18 with small stand-ins for Supabase's roles and `auth.uid()`: 12 of 12 scenarios passed (`node tools/backend_poc/supabase/local_pg/run_scenarios.mjs`). Supabase Auth, Realtime, its HTTP API and a Flutter adapter were **not** run, because Docker's engine is stopped and the CLI is absent. Statements below that the SQL has never been executed are out of date. Firebase was chosen for local development; this draft is kept as the alternative.
+
+**Current environment blocker:** Docker's Linux engine is unavailable and `supabase` is not installed. No Docker/Windows settings were modified and no software was installed for Supabase. The SQL files below are prepared artifacts only; no database/RLS/RPC behavior has been executed or verified.
+
 The SQL migration and database test checklist here are prepared artifacts only. At the Phase 3C inspection, Docker Desktop was installed but its Linux engine was stopped and its named pipe did not exist; the Supabase CLI was not on `PATH`. No `supabase init`, container startup, migration, database test, or remote project was run. Do not treat this directory as an initialized/validated Supabase project.
 
 ## Safe local setup after the Docker engine is available

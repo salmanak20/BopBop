@@ -20,6 +20,9 @@ Maintain abuse categories, review queue, escalation and appeal path, incident ow
 - **Slang Clash:** editorial review by locale; explain context and avoid stereotypes/slurs; player reporting; do not infer teams from age.
 - **Roast-a-Thing:** reject uncertain/unsafe images before provider call; do not permit public uploads/results; moderate AI output; transient storage and deletion verification.
 
+## Online play
+Reports, blocks and moderator actions for online rooms are described in the [moderation status](../architecture/PHASE_3_MODERATION.md#status-after-phase-5). They are not an operating moderation service. The [child safety and privacy assessment](CHILD_SAFETY_AND_PRIVACY_ASSESSMENT.md) covers what is still missing. The section below covers offline play only.
+
 ## Phase 2 local build status
 The Phase 2 prototype uses only authored, fictional prompts and volatile local player aliases/submissions. No submission, image, or identifier is sent or saved by the game session. Nicknames are length-checked and answers are capped at 140 characters. Roast-a-Thing currently uses fictional objects and has no photo picker or AI output.
 

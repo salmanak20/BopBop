@@ -1,5 +1,20 @@
 # Phase 3 security model (proposed)
 
+## Control status after Phase 4
+
+| Control below | Status |
+|---|---|
+| 1. Default deny | Emulator-tested for outsider, former member, blocked player, guest and host |
+| 2. Verified identity, payload, phase, membership, idempotency, version | Emulator-tested |
+| 3. Unique submissions and votes, no self-vote, scored once | Emulator-tested |
+| 4. Rate limits | Emulator-tested per player ID. Guest creation and recovery limits: planned |
+| 5. No administrator credentials in the app | Implemented; no such credential exists yet |
+| 6. Restricted reports, no player text in logs, audit records | Emulator-tested, except log content, which was reviewed in code only |
+| 7. Retention and deletion | Deletion is emulator-tested. Retention periods: blocked on decisions |
+| 8. Threat model for linking, takeover, collusion and moderator compromise | Planned. An independent review is needed. |
+
+Known weaknesses: a suspended guest can start again with a new identity; per-player limits have the same gap; App Check is configured but has never run.
+
 ## Trust boundaries
 
 - Flutter client, local storage, client clock and client-supplied role/state are untrusted.

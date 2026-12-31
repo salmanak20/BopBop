@@ -1,5 +1,7 @@
 # Backend architecture evaluation
 
+> **Current state:** Firebase was chosen for local development on 2026-12-31 and is implemented against the emulators. See the [online backend reference](ONLINE_BACKEND.md) and [ADR-0004](../decisions/ADR-0004-BACKEND-AND-AI.md). No cloud project exists. The rest of this page is the earlier evaluation.
+
 See the expanded [Phase 3 architecture, comparison and recommendation](../phases/phase-3/README.md), [logical schema and API proposal](PHASE_3_SCHEMA_API.md), [security model](../security/PHASE_3_SECURITY_MODEL.md), and [moderation architecture](PHASE_3_MODERATION.md).
 
 ## Direction

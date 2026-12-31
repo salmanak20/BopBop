@@ -7,7 +7,7 @@
 - Lightweight profile and progression, private invite rooms, scoreboard/results, user-initiated sharing, settings.
 - Family-friendly content rules, reports and moderation controls.
 - Android initial release on Google Play from a Flutter/Dart shared codebase; worldwide availability intended subject to regional review and readiness. iOS is future scope using shared code where practical.
-- Mixed intended audience including children, teens and adults; Play Console age groups and content rating remain open and must be evidence-based.
+- Mixed intended audience including children, teens and adults; the Play Console age groups are 9–12 and older (decided 2026-12-31). The content rating remains open and must be evidence-based.
 
 ## Explicit exclusions
 Public social feed, open direct messages, random/anonymous matchmaking, voice/video chat, contact-book upload, location tracking, ads, paid power-ups, user-downloadable executable games, public accounts/creator marketplace, and production monetization.

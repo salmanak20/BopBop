@@ -5,6 +5,7 @@ import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/main_navigation_bar.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../online/online_services.dart';
 
 class GameSummary {
   const GameSummary({
@@ -72,6 +73,20 @@ class GameCatalogScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.md),
+          if (OnlineScope.of(context) != null) ...[
+            AppCard(
+              onTap: () => Navigator.of(context).pushNamed(AppRoutes.online),
+              child: const Row(
+                children: [
+                  Icon(Icons.wifi_rounded),
+                  SizedBox(width: AppSpacing.md),
+                  Expanded(child: Text('Play online with friends')),
+                  Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
           for (final game in bopBopGames) ...[
             _GameCard(game: game),
             const SizedBox(height: AppSpacing.md),

@@ -12,3 +12,7 @@ Local pass-and-play supports 2–8 distinct nicknames for three rounds. Every pl
 **Confirmed:** multiplayer has 2–8 participants, one bounded/safety-checked argument per participant, one vote for another visible argument, no self-vote, and one point to the top-voted author. Ties go to the rotating judge (`roundIndex % playerCount`), who selects one tied author. Solo authored verdicts award a point only for the keyed preferred choice.
 
 The pure Dart command wrapper reuses `GameSession` for phase, vote and scoring rules while checking player identity, idempotency and expected version. It is not database enforcement. Unresolved: production moderation, skip/disconnect policy, and whether solo challenges belong in online rooms. Current local skip votes do not count in the tally.
+
+## Online play (Phase 4)
+
+Playable in private online rooms on the local emulators; not deployed. The [online multiplayer rules](MULTIPLAYER_RULES.md) cover the skip, disconnect, removal and completion questions listed above. The owner approved playing on after someone leaves; the others still await product approval.

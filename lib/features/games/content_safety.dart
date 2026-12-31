@@ -38,6 +38,36 @@ class ContentSafetyService {
     'masturbate',
   };
 
+  /// Terms that also appear across or inside ordinary words, such as "this
+  /// picture", "finish it" and "grape".
+  static const _ambiguousTerms = <String>{
+    'shit', 'cunt', 'dyke', 'kike', 'spic', 'chink', //
+    'retard', 'rape', 'porn', 'nude', 'nudes',
+  };
+  static final _innocentParts = RegExp(
+    'grape|scrape|drape|trapez|parapet|rapeseed|therapist|therapeu|'
+    'spic(?=[aeiouy])|scunthorpe|retardant',
+  );
+
+  /// Finds [term] inside one word, or spelled out by whole words: "s h i t".
+  static bool _containsAmbiguous(List<String> words, String term) {
+    for (var start = 0; start < words.length; start++) {
+      if (words[start].replaceAll(_innocentParts, ' ').contains(term)) {
+        return true;
+      }
+      var joined = '';
+      for (
+        var i = start;
+        i < words.length && joined.length < term.length;
+        i++
+      ) {
+        joined += words[i];
+      }
+      if (joined == term) return true;
+    }
+    return false;
+  }
+
   static ContentValidationResult validate(String input) {
     try {
       final value = input.trim();
@@ -93,12 +123,19 @@ class ContentSafetyService {
           reason: 'Targeted harassment and bullying are not allowed.',
         );
       }
+      final words = value
+          .split(RegExp(r'\s+'))
+          .map(_normalize)
+          .where((word) => word.isNotEmpty)
+          .toList();
       for (final term in _blockedTerms) {
         if (RegExp(
               '\\b${RegExp.escape(term)}\\b',
               caseSensitive: false,
             ).hasMatch(value) ||
-            (term.length >= 4 && normalized.contains(term))) {
+            (_ambiguousTerms.contains(term)
+                ? _containsAmbiguous(words, term)
+                : normalized.contains(term))) {
           return const ContentValidationResult(
             false,
             reason:

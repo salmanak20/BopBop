@@ -145,7 +145,7 @@ void main() {
     await tester.tap(find.byTooltip('Profile').first);
     await tester.pumpAndSettle();
     expect(find.text('Guest player'), findsOneWidget);
-    expect(find.text('Privacy information'), findsOneWidget);
+    expect(find.text('Privacy policy'), findsOneWidget);
   });
 
   test('route definitions are centralized and distinct', () {

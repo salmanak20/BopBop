@@ -1,6 +1,29 @@
 # Phase 3 testing plan
 
+> **Current results are in the [Phase 4 report](../phase-4/README.md#test-evidence).** The sections after the table below are the Phase 3 record.
+
+## The 12 shared scenarios now
+
+| # | Scenario | Firebase | Supabase draft |
+|---:|---|---|---|
+| 1 | Guest authentication | Emulator-tested, HTTP and Flutter SDK | Not run: Supabase Auth was replaced by a stand-in |
+| 2–5 | Create, join, invalid code, host authorization | Emulator-tested, HTTP and Flutter SDK | Passed on local PostgreSQL |
+| 6 | Nonmember denial | Emulator-tested | Passed on local PostgreSQL |
+| 7–9 | Duplicate, concurrent and conflicting commands | Emulator-tested | Passed on local PostgreSQL |
+| 10 | Reconnection | Emulator-tested with the Flutter SDK | Database snapshot only; Realtime not run |
+| 11–12 | Reports and tampering with reports | Emulator-tested | Passed on local PostgreSQL |
+
+The Supabase column covers only its SQL draft on plain PostgreSQL 18. It has no game rounds, voting or moderation actions, so the two are still not equivalent.
+
 ## Current local tests
+
+`tools/backend_poc/firebase/poc.mjs` now runs against Auth + Firestore + Functions emulators. It tests trusted room creation/join and lobby/game commands; anonymous/nonmember privacy; direct writes; host/member authorization; same-version transaction conflict; stale versions; duplicate votes; submission visibility; tie scoring; and idempotency replay. Reproduce with:
+
+```powershell
+firebase emulators:exec --only "auth,firestore,functions" --project demo-bopbop --config tools/backend_poc/firebase/firebase.json "node tools/backend_poc/firebase/poc.mjs"
+```
+
+This is emulator integration evidence. It does not mean Firebase production was configured, the Flutter SDK was integrated, or the Functions service is deployed. Supabase database tests remain blocked by the unavailable Docker Linux engine and CLI.
 
 Phase 3F adds `test/authoritative_game_engine_test.dart` for the pure Dart domain wrapper: identity binding, phase/eligibility via reused game rules, repeated-command replay, duplicate vote denial, server-computed score results, Judge-a-Lot tied vote/rotating judge, and Slang solo scoring. These tests are local domain evidence only. They do not prove Cloud Functions authorization, RLS, SQL transactionality, or database concurrency.
 
@@ -52,3 +75,7 @@ Use provider emulators/local Postgres where they reproduce production authorizat
 ## Current boundary
 
 Firebase Auth and Firestore emulators are configured only under `tools/backend_poc/firebase`; Supabase migration and checklist artifacts are under `tools/backend_poc/supabase`, but there is no initialized/running Supabase local project. Simulator tests are not database-backed. Neither set of tests should be described as remote cloud integration, Flutter adapter, production authorization, or load tests.
+
+## 3G/4 emulator test evidence
+
+Firebase Auth, Firestore and Functions were started together with the Phase 3G script. Passing cases include authentication, trusted room create/join, member-only callable snapshot, outsider denial, direct Firestore read/write denial, version conflict, concurrent same-version serialization, duplicate vote prevention, answer snapshot privacy, server-calculated tie score and idempotency replay. Functions are implemented in JS and duplicate a subset of the Dart game rules; parity drift remains a risk and tests currently cover Wrongos tied scoring plus existing Dart tests for Judge-a-Lot and the domain wrapper. No Firebase client SDK/realtime test or Supabase test ran.

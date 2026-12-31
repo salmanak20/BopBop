@@ -2,6 +2,7 @@ analyzer:
   exclude:
     - build/**
     - .dart_tool/**
+    - online/** # A separate project with its own dependencies and checks.
 linter:
   rules:
     avoid_print: true

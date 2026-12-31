@@ -57,20 +57,14 @@ class ProfileScreen extends StatelessWidget {
             onTap: () => _showInfo(
               context,
               'About BopBop',
-              'BopBop is a comedy game arcade. Game destinations in this build are placeholders.',
+              'BopBop is a comedy game arcade.',
             ),
           ),
           ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
-            title: const Text('Privacy information'),
-            subtitle: const Text(
-              'The production privacy policy will be published before launch.',
-            ),
-            onTap: () => _showInfo(
-              context,
-              'Privacy information',
-              'This foundation build does not connect to a backend or collect analytics. A public privacy policy is a release prerequisite.',
-            ),
+            title: const Text('Privacy policy'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pushNamed(context, AppRoutes.privacy),
           ),
         ],
       ),

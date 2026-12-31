@@ -12,3 +12,7 @@ Local pass-and-play supports 2–8 distinct nicknames for three rounds. Everyone
 **Confirmed:** multiplayer uses one bounded answer per player, one vote for another visible answer, no self-vote, and one point for every highest-vote tie. Solo awards a point only for the authored silly answer. The Dart command wrapper reuses existing rules and adds identity, duplicate-action, idempotency and version checks; no client score is accepted.
 
 Unresolved: anonymous/simultaneous reveal, vote skip and disconnect behavior, moderation removals during voting, and completion with absent players. Current local code allows skipping and re-tallies after host removal; production policy needs definition.
+
+## Online play (Phase 4)
+
+Playable in private online rooms on the local emulators; not deployed. The [online multiplayer rules](MULTIPLAYER_RULES.md) cover the skip, disconnect, removal and completion questions listed above. The owner approved playing on after someone leaves; the others still await product approval.

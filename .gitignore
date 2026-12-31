@@ -22,3 +22,10 @@ android/app/build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Backend tooling
+node_modules/
+*-debug.log
+.firebase/
+.firebaserc
+android/.kotlin/
