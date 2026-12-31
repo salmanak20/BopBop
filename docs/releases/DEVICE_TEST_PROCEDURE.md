@@ -1,6 +1,6 @@
 # Offline app: phone test procedure
 
-**Status: not run on a phone. Blocked.** No phone has been connected in Phase 6, 7 or 8. What was tried on an emulator instead is in the [Phase 8 device report](PHASE_8_DEVICE_TEST_REPORT.md); it does not count as a phone test. For online play, use the separate [multiplayer plan](../phases/phase-5/DEVICE_TEST_PLAN.md).
+**Status: not run on a phone. Blocked.** No phone has been connected in Phase 6, 7, 8 or 9. What was tried on an emulator instead is in the [Phase 8 device report](PHASE_8_DEVICE_TEST_REPORT.md); it does not count as a phone test. For online play, use the separate [multiplayer plan](../phases/phase-5/DEVICE_TEST_PLAN.md).
 
 Use at least two phones: one small or older (Android 7 to 10) and one recent (Android 13 or later). Use made-up names. The same phone can also pass Google's [real phone check](PLAY_CONSOLE_CHECKLIST.md#account) for new personal accounts, if it has Android 10 or later.
 
@@ -81,7 +81,7 @@ Write Pass, Fail or Not run, with a screenshot for every Fail. **Must** tests ha
 | B2 | Must | Wrongos: the same | Same | |
 | B3 | Must | Roast-a-Thing: the same | Same | |
 | B4 | Must | Slang Clash: the same | Same, with an explanation after every answer | |
-| B5 | Must | One game with eight players | Everyone gets a turn; nobody can vote for their own answer. Slang Clash: only three do ([known](PHASE_7_OWNER_DECISIONS.md#d-optional-future-improvements)). | |
+| B5 | Must | One game with eight players | Everyone gets a turn; nobody can vote for their own answer. Slang Clash: only three do ([known](../games/SLANG_CLASH.md#known-limitation-turns-are-uneven)). | |
 | B6 | Must | Judge-a-Lot: make the votes tie | The judge named on screen breaks the tie | |
 | B7 | Must | After a game, press Play again | Names are kept, scores start at zero | |
 | B8 | | Submit an empty answer, 140 characters, and emoji | A clear message; the counter stops at 140; nothing is refused after that | |

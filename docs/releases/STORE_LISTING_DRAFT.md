@@ -33,7 +33,7 @@
 > Tease objects that cannot be offended, like a mug that insists it is a fancy vase.
 >
 > What to expect:
-> - Every game can be played alone or by 2 to 8 players on one device
+> - Play alone, or with 2 to 8 players on one device (Slang Clash: up to 3)
 > - Three quick rounds per game
 > - Works without internet
 > - No account and no ads
@@ -46,7 +46,7 @@
 
 | Statement | Checked in the app |
 |---|---|
-| Alone or 2 to 8 players, three rounds | Yes. In Slang Clash with four or more players, [only three get a turn](PHASE_7_OWNER_DECISIONS.md#d-optional-future-improvements). |
+| Alone or 2 to 8 players, three rounds | Yes. In Slang Clash [only three players get a turn](../games/SLANG_CLASH.md#known-limitation-turns-are-uneven), so the text says so since Phase 9. |
 | Works without internet, no account, no ads | Yes, all games played in airplane mode |
 | Explanation after every Slang Clash answer | Yes |
 | Solo differs from group play | Yes, so the description says so |

@@ -1,6 +1,6 @@
 # Signing the Play Store app
 
-**Status: no production key exists.** Only the owner may create it. Until then `flutter build appbundle --release` makes an **unsigned** bundle, which Google Play refuses. It is never signed with the debug key.
+**Status: no production key exists (checked again in Phase 9, 2026-12-31).** Only the owner may create it. Until then `flutter build appbundle --release` makes an **unsigned** bundle, which Google Play refuses. It is never signed with the debug key.
 
 Run every step yourself, in PowerShell on your own computer. Never paste the password into a chat, a ticket or a command.
 
@@ -9,7 +9,7 @@ Run every step yourself, in PowerShell on your own computer. Never paste the pas
 There are two keys. With [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756):
 
 - You keep the **upload key** and sign each bundle with it. It must be RSA, 2048 bits or longer.
-- Google makes and keeps the **app signing key**, and signs what people install. For a new app, leave Google's default choice.
+- Google makes and keeps the **app signing key**, and signs what people install. For a new app, leave Google's default choice. New apps get a [pair of keys](https://support.google.com/googleplay/android-developer/answer/9842756): RSA, and one meant to resist quantum computers. That changes nothing for your upload key.
 
 If you lose the upload key, Google can replace it on request. That takes time, so keep a backup.
 
@@ -27,7 +27,7 @@ New-Item -ItemType Directory -Force "$HOME\bopbop-keys"
 keytool -genkeypair -v -storetype PKCS12 -keystore "$HOME\bopbop-keys\upload.p12" -alias upload -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-`keytool` asks for the password and a name, so neither ends up in the command history. The name is stored in the certificate; use your developer name. The key lasts about 27 years. Google needs it to be [valid after October 22, 2033](https://developer.android.com/studio/publish/app-signing).
+`keytool` asks for the password and a name, so neither ends up in the command history. The name is stored in the certificate; use your developer name. Google's page mentions `.jks` and `.keystore` files; `.p12` is Java's own standard format, and the build accepts it. The key lasts about 27 years. Google needs it to be [valid after October 22, 2033](https://developer.android.com/studio/publish/app-signing).
 
 Let only your Windows account read the folder:
 
@@ -65,7 +65,7 @@ Recommended. It asks for the password, keeps it out of files and history, builds
 powershell -ExecutionPolicy Bypass -File tools\signing\build_release.ps1
 ```
 
-It opens the key first and shows its SHA-256: compare it with the one from step 3. At the end it checks that exactly this key signed the finished bundle, and that no file was added afterwards. It must end with `All checks passed.`
+It opens the key first and shows its SHA-256: compare it with the one from step 3. At the end it checks that exactly this key signed the finished bundle, and that [nothing was changed afterwards](#changes-after-signing). It must end with `All checks passed.`
 
 | File in `build/app/outputs/bundle/release` | Meaning |
 |---|---|
@@ -82,6 +82,23 @@ node tools/verify_release.mjs --certificate YOUR_SHA_256
 ```
 
 While Gradle stays open in the background, it can hold the password in memory. Restart the computer, or run `.\gradlew --stop` in `android`, if others use it.
+
+### Changes after signing
+
+Checked in Phase 9 with a throwaway key, by changing copies of a signed bundle:
+
+| Change to the signed bundle | Check |
+|---|---|
+| None | Accepted |
+| A file added, also inside `META-INF` | Refused |
+| A file changed | Refused |
+| A file removed | Refused. **Accepted before Phase 9.** |
+| Bytes added at the end | Refused. **Accepted before Phase 9.** |
+| Signature removed | Refused |
+| Signed with another key than expected | Refused |
+| Packed again, with every file the same | Accepted: the contents and signature are still valid. The SHA-256 differs. |
+
+Upload the file straight after the check. If it was copied or moved in between, run the check again and compare the SHA-256 of the file.
 
 ### Other ways to give the build the key
 
@@ -100,7 +117,7 @@ If you call `flutter build` yourself and the Windows user name contains a space,
 
 ## 6. In Play Console
 
-1. Create the app and open internal testing. Accept Play App Signing with a Google-made key.
+1. Create the app. You accept the Play App Signing terms there; keep the Google-made key. Then open internal testing.
 2. Upload the bundle. The first one tells Google which upload key is yours.
 3. On the app signing page, compare the **upload key certificate** with step 3.
 

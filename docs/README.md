@@ -12,7 +12,8 @@
 - [Decision log](decisions/DECISIONS_LOG.md) · [Phase 0 record](phases/phase-0/README.md) · [Phase 1 report](phases/phase-1/README.md) · [Phase 2 report](phases/phase-2/README.md) · [Phase 3 backend foundation](phases/phase-3/README.md) · [Phase 4 online multiplayer](phases/phase-4/README.md) · [Phase 5 hardening](phases/phase-5/README.md) · [Device test plan](phases/phase-5/DEVICE_TEST_PLAN.md) · [Phase 5 Play Store checklist](phases/phase-5/PLAY_STORE_CHECKLIST.md) · [Phase README template](templates/PHASE_README_TEMPLATE.md)
 
 ## Offline release
-- [Phase 8 report](releases/PHASE_8_REPORT.md) · [Owner's next steps](releases/PHASE_8_OWNER_ACTIONS.md) · [Phase 8 device tests](releases/PHASE_8_DEVICE_TEST_REPORT.md) · [State at the start of Phase 8](releases/PHASE_8_INITIAL_AUDIT.md)
+- [Phase 9 report](releases/PHASE_9_REPORT.md) · [Owner's next steps](releases/PHASE_9_OWNER_ACTIONS.md) · [Phase 9 device tests](releases/PHASE_9_DEVICE_TEST_REPORT.md)
+- [Phase 8 report](releases/PHASE_8_REPORT.md) · [Phase 8 owner actions](releases/PHASE_8_OWNER_ACTIONS.md) · [Phase 8 device tests](releases/PHASE_8_DEVICE_TEST_REPORT.md) · [State at the start of Phase 8](releases/PHASE_8_INITIAL_AUDIT.md)
 - [Phase 7 report](releases/PHASE_7_REPORT.md) · [Owner decisions](releases/PHASE_7_OWNER_DECISIONS.md) · [Play Console checklist](releases/PLAY_CONSOLE_CHECKLIST.md) · [Data safety worksheet](releases/GOOGLE_PLAY_DATA_SAFETY_WORKSHEET.md) · [Bundle check](releases/ARTIFACT_VERIFICATION.md) · [Store graphics](releases/store-assets/README.md)
 - [Phase 6 report](releases/PHASE_6_REPORT.md) · [Store listing draft](releases/STORE_LISTING_DRAFT.md) · [Privacy policy requirements](releases/PRIVACY_POLICY_REQUIREMENTS.md) · [Signing](releases/ANDROID_SIGNING.md) · [Phone test procedure](releases/DEVICE_TEST_PROCEDURE.md)
 

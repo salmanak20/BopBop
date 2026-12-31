@@ -1,8 +1,8 @@
 # Release bundle check
 
-Written by `tools/verify_release.mjs` on 2026-12-31 22:25:32. Do not edit: run the command again.
+Written by `tools/verify_release.mjs` on 2026-12-31 22:41:19. Do not edit: run the command again.
 
-Source: commit `bcd4569` plus uncommitted changes.
+Source: commit `9dcb069` plus uncommitted changes.
 
 ```powershell
 node tools/verify_release.mjs --allow-unsigned
@@ -10,9 +10,9 @@ node tools/verify_release.mjs --allow-unsigned
 
 ```text
 File     build/app/outputs/bundle/release/app-release.aab
-Size     42,210,316 bytes
-Built    2026-12-31 22:08:17
-SHA-256  e6d07dca9ac97843a850e96b25155594382a67225c7b25823b2007c865c10b02
+Size     42,210,313 bytes
+Built    2026-12-31 22:38:46
+SHA-256  9f2381482d1fcfcb9b54ef84ca3c3249ca0fdede06dca2a71df486f4cb510ad9
 
 PASS  newer than every source file
 PASS  application ID com.salmanak20.bopbop

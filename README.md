@@ -82,7 +82,7 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 ## Phase status
 
-- Current phase: **Phase 8 — Google Play internal testing** (partial: no production key, no signed bundle, no phone test, owner approvals open). See the [Phase 8 report](docs/releases/PHASE_8_REPORT.md) and the [owner's next steps](docs/releases/PHASE_8_OWNER_ACTIONS.md). Before it: [Phase 7](docs/releases/PHASE_7_REPORT.md) and [Phase 6](docs/releases/PHASE_6_REPORT.md).
+- Current phase: **Phase 9 — internal testing and release preparation** (partial: no production key, no signed bundle, no phone test, owner approvals open). See the [Phase 9 report](docs/releases/PHASE_9_REPORT.md) and the [owner's next steps](docs/releases/PHASE_9_OWNER_ACTIONS.md). Before it: [Phase 8](docs/releases/PHASE_8_REPORT.md), [Phase 7](docs/releases/PHASE_7_REPORT.md) and [Phase 6](docs/releases/PHASE_6_REPORT.md).
 - Online multiplayer: see the [Phase 4](docs/phases/phase-4/README.md) and [Phase 5](docs/phases/phase-5/README.md) reports. Not deployed, and not part of the Play Store app.
 - Phase 1 validation was recorded as partial; the current environment now reports all Android SDK licenses accepted. Package ID ownership and release decisions remain open.
 - See the [Phase 2 report](docs/phases/phase-2/README.md) for implementation and validation status.

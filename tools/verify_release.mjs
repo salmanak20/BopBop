@@ -30,7 +30,9 @@ const check = (ok, text) => { say(`${ok ? 'PASS' : 'FAIL'}  ${text}`); if (!ok) 
 // Files in the bundle, from the ZIP central directory.
 const zip = readFileSync(path);
 const files = new Map();
-let at = zip.readUInt32LE(zip.lastIndexOf(Buffer.from('PK\x05\x06')) + 16);
+const end = zip.lastIndexOf(Buffer.from('PK\x05\x06'));
+let at = zip.readUInt32LE(end + 16);
+let entries = 0;
 while (zip.readUInt32LE(at) === 0x02014b50) {
   const [method, size, nameLength] = [zip.readUInt16LE(at + 10), zip.readUInt32LE(at + 20), zip.readUInt16LE(at + 28)];
   const local = zip.readUInt32LE(at + 42);
@@ -38,7 +40,10 @@ while (zip.readUInt32LE(at) === 0x02014b50) {
   const raw = zip.subarray(start, start + size);
   files.set(zip.toString('utf8', at + 46, at + 46 + nameLength), () => (method ? inflateRawSync(raw) : raw));
   at += 46 + nameLength + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
+  entries++;
 }
+// Nothing before the first file, between the list and its end, or after it, and no name twice.
+const whole = zip.readUInt32LE(0) === 0x04034b50 && at === end && end + 22 === zip.length && entries === files.size;
 
 // The manifest, stored as an aapt.pb.XmlNode protocol buffer.
 function fields(buffer) {
@@ -137,6 +142,11 @@ if (!signed) {
   const verified = spawnSync('jarsigner', ['-verify', '-strict', path], { encoding: 'utf8' });
   const certificate = spawnSync('keytool', ['-printcert', '-jarfile', path], { encoding: 'utf8' }).stdout ?? '';
   check(/jar verified/.test(verified.stdout ?? '') && !(verified.status & 16), 'signature is intact and covers every file');
+  // jarsigner only warns when a signed file is gone, and never looks past the end of the ZIP.
+  const list = files.get('META-INF/MANIFEST.MF')?.().toString('utf8').replace(/\r?\n /g, '') ?? '';
+  const gone = [...list.matchAll(/^Name: (.*?)\r?$/gm)].map((match) => match[1]).filter((name) => !files.has(name));
+  check(list && !gone.length, `no signed file was removed${gone.length ? `; missing: ${gone.join(', ')}` : ''}`);
+  check(whole, 'nothing was added around the files in the bundle');
   check(!/CN=Android Debug/.test(certificate) && /SHA256:/.test(certificate), `signed by ${/Owner: (.*)/.exec(certificate)?.[1]?.trim() ?? 'unknown'}`);
   if (expected) check(certificate.toUpperCase().includes(`SHA256: ${expected}`), `signed with the expected key ${expected}`);
   say(`      ${/SHA256: .*/.exec(certificate)?.[0] ?? ''}\n      ${/Valid from: .*/.exec(certificate)?.[0] ?? ''}`);

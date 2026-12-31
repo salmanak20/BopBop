@@ -5,6 +5,7 @@ All notable project changes are recorded here. This project has not released sof
 ## [Unreleased]
 
 ### Added
+- Phase 9 documents: report, owner actions and device test report. The Play Console checklist separates what Google always asks from what depends on the app or account.
 - `tools/qa_apk.mjs`, which builds the release version for testing on a phone. It is signed with the computer's debug key, so Google Play refuses it.
 - Tests that every page fits split screens, foldables and tablets, also with large text, and that a double tap opens a page only once.
 - Phase 8 documents: starting audit, device test report, owner actions and report. The phone procedure covers updates, TalkBack and connecting a phone; the Play Console checklist has an invitation and a feedback form for testers.
@@ -47,6 +48,9 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- The bundle check refuses a signed bundle from which a file was removed, or to which bytes were added at the end. It used to accept both.
+- The release documents said the contact email and application ID could wait until the first upload. Google asks for both when the app is created.
+- The store listing draft no longer promises Slang Clash turns for more than three players.
 - The text filter no longer refuses "therapist", "a bit chilly", "this rap is terrible" and similar phrases, online or offline. Phase 5 had meant to fix "therapist".
 - A failed release build no longer leaves an older bundle at the upload path, and a bundle that fails its checks is renamed.
 - The bundle check refuses a signed bundle to which a file was added afterwards.

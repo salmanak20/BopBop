@@ -1,5 +1,7 @@
 # Phase 8: what only the owner can do
 
+**Replaced by the [Phase 9 list](PHASE_9_OWNER_ACTIONS.md), which corrects two points: the contact email and the application ID are needed before the app is created.**
+
 **Status: nothing below is done or approved.** Fill in the last column yourself; an empty cell means no. The reasons behind each decision are in the [Phase 7 decisions](PHASE_7_OWNER_DECISIONS.md), whose numbers are used here.
 
 ## The shortest way to an internal test

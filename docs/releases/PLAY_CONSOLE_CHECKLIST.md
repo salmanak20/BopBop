@@ -1,6 +1,35 @@
 # Play Console checklist
 
-**Status: nothing has been entered in Play Console.** Do the steps in order. "Owner" marks what only you can supply. Google's pages were read on 2026-12-31; read them again before submitting.
+**Status: nothing has been entered in Play Console.** Do the steps in order. "Owner" marks what only you can supply. Google's pages were read on 2026-12-31, and the main ones again in Phase 9; read them again before submitting.
+
+Decisions are in the [owner's list](PHASE_9_OWNER_ACTIONS.md).
+
+## Mandatory or conditional
+
+"Always" means Google asks it of every app at that stage. This is a reading of Google's pages, not legal advice.
+
+| Requirement | Internal test | Closed test and production | BopBop |
+|---|---|---|---|
+| Developer account with checked identity | Always | Always | **Missing** |
+| [Name, package name, contact email, terms](https://support.google.com/googleplay/android-developer/answer/9859152) to create the app | Always | Always | Email and approvals **missing** |
+| Signed bundle, [target API 36](https://support.google.com/googleplay/android-developer/answer/11926878) | Always | Always | API 36 done; signature **missing** |
+| [Privacy policy](https://support.google.com/googleplay/android-developer/answer/9859455): web page, and link or text in the app | Google's testing page does not mention it | Always, even without any data | In the app, as a draft. Web page **missing**. |
+| Ads, target audience, content rating | Google's testing page allows a test before app setup is complete | Always | Answers prepared |
+| [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469) | Not needed while the app is only there | Always, also with "No data collected" | Answers prepared |
+| Listing, icon, feature graphic, 2 or more screenshots | Not needed first | Always | Drafts ready |
+| [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) | — | Only if an age group includes children. **Applies:** 9–12 is chosen. | Review open |
+| [Real phone check](https://support.google.com/googleplay/android-developer/answer/14316361) | Not stated | Only new personal accounts | Account type open |
+| [12 testers for 14 days](https://support.google.com/googleplay/android-developer/answer/14151465) | No | Only for production, and only personal accounts created after November 13, 2023. The internal test does not replace it. | Account type open |
+| [Account deletion](https://support.google.com/googleplay/android-developer/answer/13327111) | — | Only if the app lets people create an account | Does not apply: no accounts. Answer the form's deletion questions anyway if shown. |
+| Sign-in details for reviewers | — | Only if part of the app is locked | Does not apply |
+| Permission declaration | — | Only for sensitive permissions such as SMS | Does not apply |
+| Families-approved ad tools | — | Only with ads | Does not apply |
+| Terms for user-generated content | — | Only if that policy applies | **Unclear**, see below |
+
+### Not clear from Google's pages
+
+- **Neutral age screen.** The summary of the [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) says an app for a mixed audience "must include a neutral age screen", so that children only see non-personalized ads. The full policy asks for it only "if you serve ads". BopBop has no ads, so probably not needed; ask Google.
+- **User-generated content.** Whether text typed on one shared phone counts; see the [worksheet](GOOGLE_PLAY_DATA_SAFETY_WORKSHEET.md#policy-questions-still-open).
 
 ## Account
 
@@ -13,24 +42,25 @@ The account type is **unknown**; it is [decision A4](PHASE_7_OWNER_DECISIONS.md#
 | [Real phone check](https://support.google.com/googleplay/android-developer/answer/14316361) | New accounts: confirm in the Play Console mobile app that you have a real phone with Android 10 or later. An emulator does not count. | Not mentioned on the page read |
 | [Closed test before production](https://support.google.com/googleplay/android-developer/answer/14151465) | Accounts created after November 13, 2023: at least **12 testers, opted in for 14 days in a row** | Page covers personal accounts only |
 
-Google also asks for [app package names to be registered](https://developer.android.com/developer-verification) as part of developer verification. It says Play registers nearly all apps by itself; check that BopBop's is listed, on the page for Android developer verification in Play Console.
+Google also asks for [app package names to be registered](https://developer.android.com/developer-verification) as part of developer verification. For a new app, [Play Console does this](https://developer.android.com/developer-verification/guides/google-play-console) when you create it. Check it on the Play Console home page. Installing with `adb` is not affected.
 
 ## 1. Create the app
 
 - [ ] App name: BopBop. Language: English (United States). Game. Free.
-- [ ] Application ID, set by the first upload and then permanent: `com.salmanak20.bopbop`
-- [ ] Accept Google's declarations (**owner** reads them)
+- [ ] Package name, asked **here** and then permanent: `com.salmanak20.bopbop`
+- [ ] Contact email for players, asked **here** and public: **missing (owner)**
+- [ ] Accept the program policies, US export laws and Play App Signing terms (**owner** reads them)
 
 ## 2. Internal testing
 
-[Up to 100 testers](https://support.google.com/googleplay/android-developer/answer/9845334). This can start before the listing and declarations are finished, and the Data safety form is not needed yet. The page does not say whether a privacy policy is needed at this stage; follow what Play Console shows.
+[Up to 100 testers](https://support.google.com/googleplay/android-developer/answer/9845334). This can start before the listing and declarations are finished, and the Data safety form is not needed yet. The page does not say whether a privacy policy is needed at this stage; follow what Play Console shows. Until Google's first review, testers may see a **temporary name** instead of BopBop.
 
 The whole path, once the [account](#account) exists:
 
 1. Make the signed bundle with the [signing guide](ANDROID_SIGNING.md).
 2. In Play Console, create the app (part 1 above).
-3. Open **Testing > Internal testing**, then the **Testers** tab. Create an email list and add the testers' Google account addresses. Keep that list out of this project.
-4. On the **Releases** tab, choose **Create new release**. Accept Play App Signing with a key made by Google.
+3. Open **Testing > Internal testing**, then the **Testers** tab. Create an email list and add the testers' Google account addresses. Keep that list out of this project. Enter an address for feedback; testers see it when they join.
+4. On the **Releases** tab, choose **Create new release**. Keep the app signing key made by Google.
 5. Upload `app-release.aab`, and paste the [release notes](#release-notes).
 6. Read every warning. Then **you** choose to start the rollout to internal testing.
 7. Copy the link from the **Testers** tab and send the [invitation](#invitation-for-testers). Google says the first link can take several hours to work.
@@ -39,8 +69,8 @@ Menu names can differ slightly from these.
 
 - [ ] Upload key created and backed up; see [signing](ANDROID_SIGNING.md)
 - [ ] Bundle built by the script, ending with `All checks passed.`
-- [ ] Play App Signing accepted, with a Google-made key
-- [ ] Tester email list added
+- [ ] App signing key made by Google
+- [ ] Tester email list and feedback address added
 - [ ] Bundle uploaded, with the [release notes](#release-notes) below
 - [ ] Upload certificate in Play Console equals yours
 - [ ] App installed from the test link on at least two phones, and the [phone tests](DEVICE_TEST_PROCEDURE.md) done
@@ -54,7 +84,7 @@ Fill in the brackets. Send it yourself, only to people on the list.
 Hi! You are invited to try BopBop, a set of four short comedy games, before it is released.
 
 1. On your Android phone, open this link with the Google account [ADDRESS ON THE LIST]: [TEST LINK]
-2. Choose to become a tester, then install BopBop from Google Play.
+2. Choose to become a tester, then install the app from Google Play. It may show a temporary name instead of BopBop.
    If the page is not found, wait a few hours and try again. You cannot find the app by searching.
 3. Play each game once alone and once with someone else. Use made-up names.
 
@@ -67,7 +97,7 @@ If a tester is under 18, ask a parent or guardian first.
 
 ### Feedback form
 
-Google describes private feedback through Google Play only for closed and open tests, so agree on another way, such as email.
+Google describes private feedback through Google Play only for closed and open tests. Use the address entered on the **Testers** tab.
 
 ```text
 Phone and Android version:
@@ -115,6 +145,8 @@ Ask for no names, ages or answers typed by children. Screenshots should show mad
 
 ## 5. Production
 
+Google shows free games on [Google Play Games on PC](https://support.google.com/googleplay/android-developer/answer/9859152) by default. BopBop was never tried there: test it, or turn that off.
+
 - [ ] Legal review, trademark search, countries chosen
 - [ ] Tried by children aged 9–12 with their parents' agreement
 - [ ] Production access granted, if the rule applies
@@ -129,7 +161,7 @@ None of these blocks an internal test now. Read on 2026-12-31.
 |---|---|---|
 | February 15, 2027 | [Limits on memory, and on code size for games with over 50 MB of code](https://support.google.com/googleplay/android-developer/answer/18852573) (preview page) | Far below in the emulator measurements. Watch Android vitals after release. |
 | April 2027 | [Apps must adapt to foldables, tablets and split screen](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) to publish or update | The app rotates and resizes, and automated tests cover five sizes. **Not run** on a real foldable or tablet. |
-| April 2027 | Three foldable screenshots, besides the phone ones | **Not made** |
+| April 2027 | Three foldable screenshots, besides the phone ones. [Google's graphics page](https://support.google.com/googleplay/android-developer/answer/9866151) still calls them optional. | **Not made** |
 | August 2027 | New versions must target API 37 | Now 36 |
 
 ## Release notes
