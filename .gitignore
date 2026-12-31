@@ -18,10 +18,19 @@ android/.gradle/
 android/app/build/
 # Signing keys and their passwords. Never commit these.
 key.properties
+keystore.properties
+signing.properties
 *.jks
 *.keystore
 *.p12
 *.pfx
+*.pepk
+*.pem
+*.der
+# Local secrets
+.env
+.env.*
+!.env.example
 
 # OS files
 .DS_Store

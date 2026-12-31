@@ -15,10 +15,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final online = OnlineEntry.available(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Privacy policy')),
-      body: SelectionArea(
-        child: ListView(
-          padding: AppSpacing.page(context),
-          children: online ? const [_OnlineNotice()] : _policy(context),
+      body: SafeArea(
+        child: SelectionArea(
+          child: ListView(
+            padding: AppSpacing.page(context),
+            children: online ? const [_OnlineNotice()] : _policy(context),
+          ),
         ),
       ),
     );

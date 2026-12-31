@@ -1,77 +1,69 @@
-# Google Play listing and declarations: draft
+# Google Play listing: draft
 
-**Status: draft. Nothing has been entered in Play Console, submitted or published.** It describes the offline app only. "Owner" marks what only the project owner can supply. Google's pages were read on 2026-12-31; read them again before submitting. This replaces the listing part of the [Phase 5 checklist](../phases/phase-5/PLAY_STORE_CHECKLIST.md) for the offline app.
+**Status: draft. Nothing has been entered in Play Console, submitted or published.** It describes the offline app only. "Owner" marks what only you can supply. Google's pages were read on 2026-12-31; read them again before submitting. Declarations are in the [data safety worksheet](GOOGLE_PLAY_DATA_SAFETY_WORKSHEET.md) and [console checklist](PLAY_CONSOLE_CHECKLIST.md).
 
 ## Listing
 
-| Item | Google's limit | Draft |
+| Item | [Google's limit](https://support.google.com/googleplay/android-developer/answer/9859152) | Draft |
 |---|---|---|
-| App name | 30 characters | BopBop. **Owner:** trademark check. |
-| Short description | 80 characters | Silly offline party games to play alone or by passing one phone around. |
-| Category | — | Games > Trivia or Word are the closest; Casual fits all four games. Recommended: **Casual**. **Owner:** confirm. |
-| Contact email | Required, public | **Owner** |
-| Privacy policy | Public web page, not a PDF, open in every country, and also shown in the app | **Owner**; see [requirements](PRIVACY_POLICY_REQUIREMENTS.md) |
-| Countries | — | Worldwide is the goal; legal review by country is open. **Owner.** |
+| App name | 30 characters | BopBop (6). **Owner:** trademark check. |
+| Short description | 80 characters | Silly offline party games to play alone or by passing one phone around. (71) |
+| Category | — | Recommended: **Games > Casual**. Trivia and Word also exist, but fit only some of the games. **Owner:** confirm. |
+| Tags | Up to 5 | Choose from what Play Console suggests. **Owner.** |
+| Developer name | — | **[OWNER: DEVELOPER NAME]** |
+| Contact email | Required, public | **[OWNER: SUPPORT EMAIL]** |
+| Website, phone | Optional | **Owner**, if wanted |
+| Privacy policy | Public web page, not a PDF | **[OWNER: PRIVACY POLICY WEB ADDRESS]** |
+| Countries | — | **Owner**, after legal review |
 
 ### Full description (limit 4,000 characters)
 
 > BopBop is a set of quick comedy games for friends and family. Play alone, or pass one phone around.
 >
-> JUDGE-A-LOT
-> Ridiculous cases, extremely unserious justice. Argue about stolen pizza slices and blanket-fort law, then vote for the best argument. The judge breaks ties.
+> Judge-a-Lot
+> Ridiculous cases, extremely unserious justice. Argue about stolen pizza slices and blanket-fort law, then vote for your favorite argument. The judge breaks ties.
 >
-> WRONGOS
-> Being wrong has never felt so right. Give the funniest wrong answer to an ordinary question and vote for a favorite.
+> Wrongos
+> Being wrong has never felt so right. Give a gloriously wrong answer to an ordinary question and vote for a favorite.
 >
-> SLANG CLASH
+> Slang Clash
 > Guess what everyday expressions really mean, with a short explanation after every answer.
 >
-> ROAST-A-THING
-> Tease objects that cannot be offended, like a mug that thinks it is a fancy vase.
+> Roast-a-Thing
+> Tease objects that cannot be offended, like a mug that insists it is a fancy vase.
 >
-> - Every game can be played solo or by 2 to 8 players on one device
+> What to expect:
+> - Every game can be played alone or by 2 to 8 players on one device
 > - Three quick rounds per game
 > - Works without internet
 > - No account and no ads
 > - Light and dark themes
+> - Game text is in English
+>
+> When you play alone, you pick answers instead of writing and voting, except in Roast-a-Thing, where you write your own.
 
-Checked against the app on 2026-12-31. Game text is in English only; say so where the listing is translated. Each game currently has three rounds of fixed content, so replays repeat the same prompts. Do not promise more. Do not mention online play, safety, or suitability for children.
+### Is it true?
+
+| Statement | Checked in the app |
+|---|---|
+| Alone or 2 to 8 players, three rounds | Yes. In Slang Clash with four or more players, [only three get a turn](PHASE_7_OWNER_DECISIONS.md#d-optional-future-improvements). |
+| Works without internet, no account, no ads | Yes, all games played in airplane mode |
+| Explanation after every Slang Clash answer | Yes |
+| Solo differs from group play | Yes, so the description says so |
+
+**Do not add:** online play, safety claims, suitability for children, awards, reviews, numbers of games or prompts beyond what is there, or that the content changes between games. Each game repeats the same prompts today.
+
+### Google's wording rules
+
+[No emoji, and no rankings, prices or promotions](https://support.google.com/googleplay/android-developer/answer/9898842) in the name, icon or developer name. No reviews without a named source in the description. The draft follows these.
+
+## Audience and rating
+
+- **Age groups:** 9–12, 13–15, 16–17, 18 and over, decided by the owner on 2026-12-31. Not yet tried with children aged 9–12.
+- The cartoon artwork can make Google treat the app as [aimed at children](https://support.google.com/googleplay/android-developer/answer/9867159). The declared groups include children, so the two agree. Keep it that way if either changes.
+- **Content rating:** the owner answers the questionnaire, using the [facts](GOOGLE_PLAY_DATA_SAFETY_WORKSHEET.md#content-rating-facts).
+- **Ads:** recommended answer "No". There is no advertising code in the bundle.
 
 ## Graphics
 
-| Item | Google's format | State |
-|---|---|---|
-| App icon | 512 × 512, 32-bit PNG, up to 1,024 KB | Done: [icon-512.png](store/icon-512.png) |
-| Feature graphic | 1,024 × 500, no transparency | Done: [feature-graphic.png](store/feature-graphic.png) |
-| Launcher icon | Adaptive, with a themed version | Done, in the app |
-| Phone screenshots | 2 to 8, JPEG or PNG without transparency, each side 320 to 3,840 px. At least four of 1,080 × 1,920 or more to be eligible for recommendations. | Done, five at 1,080 × 1,920; see below |
-| Tablet screenshots | Optional, at least 4 | Not made |
-
-Screenshots, taken from the release build on an Android 16 emulator with made-up names: [game list](store/screenshot-1-games.png), [Judge-a-Lot vote](store/screenshot-2-judge-a-lot.png), [Wrongos answer](store/screenshot-3-wrongos.png), [Slang Clash answer, dark](store/screenshot-4-slang-clash.png) and [final scores, dark](store/screenshot-5-results.png). The Wrongos picture shows Google's keyboard; replace it if you prefer only BopBop on screen. **Owner:** approve them.
-
-The artwork is original. Google warns that [youthful animation in a listing](https://support.google.com/googleplay/android-developer/answer/9867159) can make an app count as child-directed, so the declared age groups and the pictures must agree.
-
-## Declarations
-
-Suggested answers follow from what the built app does. **The owner makes every declaration and is responsible for it.**
-
-| Declaration | Suggested answer | Reason |
-|---|---|---|
-| [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) | No user data collected or shared | Google defines collecting as sending data off the device. The app has no internet permission. The form is required anyway, except for internal testing. |
-| Privacy policy | Needed | Required even when an app collects nothing |
-| Ads | No | No advertising code in the bundle |
-| App access | All of it, without special access | No sign-in |
-| [Target audience](https://support.google.com/googleplay/android-developer/answer/9867159) | 9–12, 13–15, 16–17, 18 and over | Decided by the owner on 2026-12-31. Not yet tried with children aged 9–12. |
-| [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) | Applies | Children are in the audience |
-| [Content rating](https://support.google.com/googleplay/android-developer/answer/9859655) | **Owner** fills in the questionnaire | Facts: players type free text that others see on the same device; a small word filter; no violence, gambling, purchases, location, or contact between devices. "Slang Clash" uses mild idioms such as "spill the tea". |
-| Permissions | None to declare | The only entry is private to the app and added by an Android library |
-| User-generated content | **Policy review** | Text is typed, but never leaves the device or the session. Whether Google counts this is not stated on the pages read. |
-| Account deletion | Does not apply | No accounts |
-
-## Testing stages
-
-These are different things:
-
-1. **Internal testing:** a small invited group. Needs a signed bundle and a Play Console app.
-2. **Closed testing:** needs the declarations above. Personal accounts created after November 13, 2023 need [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465) before asking for production.
-3. **Production:** needs everything here, plus Google's review.
+All required pictures are ready in [store-assets](store-assets/README.md), with sizes, alternative text and sources. **Owner:** approve them.

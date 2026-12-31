@@ -63,7 +63,22 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
     } on Object catch (error) {
       _error = error.toString().replaceFirst('Invalid argument(s): ', '');
     }
+    _toTop(); // A mistake is explained there, and the first turn begins there.
     setState(() {});
+  }
+
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _openSetup({required bool solo}) {
+    _toTop();
+    setState(() {
+      _session = null;
+      _solo = solo;
+      _showSetup = true;
+      _error = null;
+    });
   }
 
   /// Changes with every turn, stage and round, but not with a report.
@@ -122,9 +137,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
           .replaceFirst('Invalid argument(s): ', '');
     }
     // A new turn, or an error shown above it, starts at the top.
-    if ((_turn != before || _error != null) && _scroll.hasClients) {
-      _scroll.jumpTo(0);
-    }
+    if (_turn != before || _error != null) _toTop();
     setState(() {});
   }
 
@@ -222,19 +235,10 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
         const SizedBox(height: AppSpacing.md),
         const Text('Local pass-and-play · No account or internet required'),
         const SizedBox(height: AppSpacing.md),
-        AppButton(
-          label: 'Play solo',
-          onPressed: () => setState(() {
-            _solo = true;
-            _showSetup = true;
-          }),
-        ),
+        AppButton(label: 'Play solo', onPressed: () => _openSetup(solo: true)),
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton(
-          onPressed: () => setState(() {
-            _solo = false;
-            _showSetup = true;
-          }),
+          onPressed: () => _openSetup(solo: false),
           child: const Text('Set up players'),
         ),
       ],
@@ -268,14 +272,16 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
                   inputFormatters: const [GameTextLimit(20)],
                   textInputAction: TextInputAction.next,
                   enableIMEPersonalizedLearning: false,
+                  autofillHints: null,
                   decoration: InputDecoration(
                     labelText: 'Player ${i + 1}',
                     hintText: 'Enter a nickname',
                   ),
                 ),
               ),
-              if (_nameControllers.length >
-                  (_kind == GameKind.slangClash ? 1 : 2))
+              if (!_solo &&
+                  _nameControllers.length >
+                      (_kind == GameKind.slangClash ? 1 : 2))
                 IconButton(
                   tooltip: 'Remove player ${i + 1}',
                   onPressed: () => _removePlayer(i),
@@ -311,8 +317,11 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.xs),
-        LinearProgressIndicator(
-          value: session.roundNumber / session.roundCount,
+        // The line above says it. A screen reader would read a bare "33" here.
+        ExcludeSemantics(
+          child: LinearProgressIndicator(
+            value: session.roundNumber / session.roundCount,
+          ),
         ),
         const SizedBox(height: AppSpacing.md),
       ],
@@ -676,11 +685,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
       AppButton(
         label: 'Play again',
         icon: Icons.replay,
-        onPressed: () => setState(() {
-          _session = null;
-          _showSetup = true;
-          _error = null;
-        }),
+        onPressed: () => _openSetup(solo: _solo),
       ),
       const SizedBox(height: AppSpacing.sm),
       OutlinedButton.icon(

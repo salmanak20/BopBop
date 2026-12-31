@@ -74,7 +74,7 @@ Phase 5 fixed one class of mistake: it refused "grapes", "spicy", "this picture"
 | Effective, ongoing moderation, with reporting and blocking in the app | [User-generated content][ugc] | Tools partly built; no one operates them | Staffing |
 | Delete the account in the app **and** through a web link | [Account deletion][del] | In-app done. **No web page.** Whether a guest identity counts as an "app account" is not stated. | Web page; policy review |
 | Published child-safety standards and a contact | [Child safety standards][csae] | Required for social, dating, and anonymous or random chat apps. May not apply to a game. | Policy review; recommended anyway |
-| Privacy policy | [Families][fam] | [Draft](../legal/PRIVACY_POLICY_DRAFT.md) for the offline app only. **Gap** for online play. | Owner details and legal review |
+| Privacy policy | [Families][fam] | [Draft](../releases/PRIVACY_POLICY_DRAFT.md) for the offline app only. **Gap** for online play. | Owner details and legal review |
 
 ## 4. Legal review needed
 

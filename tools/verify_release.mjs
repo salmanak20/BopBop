@@ -1,20 +1,27 @@
 // Inspects a built Play Store bundle, not the source it came from.
-//   node tools/verify_release.mjs [path/to/app-release.aab] [--allow-unsigned]
+//   node tools/verify_release.mjs [path/to/app-release.aab] [--allow-unsigned] [--report file.md]
 // Exits with 0 only when every check passes. --allow-unsigned accepts a missing
 // signature, for trying a build without the owner's key. The debug key always fails.
+// --report also writes the result to a Markdown file.
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
+const reportAt = args.indexOf('--report');
+const report = reportAt < 0 ? null : args.splice(reportAt, 2)[1];
+if (reportAt >= 0 && !report) throw new Error('--report needs a file name.');
 const allowUnsigned = args.includes('--allow-unsigned');
 const path = resolve(args.find((arg) => !arg.startsWith('--')) ?? join(repo, 'build/app/outputs/bundle/release/app-release.aab'));
 
 let failed = false;
-const check = (ok, text) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${text}`); if (!ok) failed = true; };
+const lines = [];
+const say = (text) => { console.log(text); lines.push(text); };
+const check = (ok, text) => { say(`${ok ? 'PASS' : 'FAIL'}  ${text}`); if (!ok) failed = true; };
 
 // Files in the bundle, from the ZIP central directory.
 const zip = readFileSync(path);
@@ -61,7 +68,11 @@ const elements = [];
 const one = (name) => elements.find((element) => element.name === name) ?? {};
 const version = /^version:\s*(\S+)\+(\d+)/m.exec(readFileSync(join(repo, 'pubspec.yaml'), 'utf8'));
 
-console.log(`${path}\n${(zip.length / 1e6).toFixed(1)} MB, built ${statSync(path).mtime.toLocaleString('sv')}\n`);
+say(`File     ${relative(repo, path).replaceAll('\\', '/')}
+Size     ${zip.length.toLocaleString('en')} bytes
+Built    ${statSync(path).mtime.toLocaleString('sv')}
+SHA-256  ${createHash('sha256').update(zip).digest('hex')}
+`);
 const newest = (dir) => readdirSync(join(repo, dir), { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name !== 'GeneratedPluginRegistrant.java')
   .map((entry) => join(entry.parentPath, entry.name));
@@ -100,16 +111,45 @@ for (const [name, read] of files) {
   check(aligned, `16 KB pages: ${name}`);
 }
 
+const libraries = new Set([...files.keys()].filter((name) => name.endsWith('.so')).map((name) => name.split('/').pop()));
+// Flutter, the app itself, and the settings storage of shared_preferences.
+const known = new Set(['libflutter.so', 'libapp.so', 'libdatastore_shared_counter.so']);
+check([...libraries].every((name) => known.has(name)), `native libraries: ${[...libraries].join(', ')}`);
+
+const pictures = newest('assets').map((file) => relative(repo, file).replaceAll('\\', '/'));
+check(pictures.length && pictures.every((file) => files.get(`base/assets/flutter_assets/${file}`)?.().equals(readFileSync(join(repo, file)))),
+  `${pictures.length} pictures are the same as in assets/`);
+const resources = ['mipmap-anydpi-v26/ic_launcher', 'drawable/ic_launcher_foreground', 'drawable/ic_launcher_monochrome', 'drawable/ic_splash'];
+const absent = resources.filter((name) => ![...files.keys()].some((file) => file.startsWith('base/res/') && file.replace(/-v\d+(?=\/)/g, '').endsWith(`/${name.replace('-v26', '')}.xml`)));
+check(!absent.length, `launcher icon, themed icon and splash screen are inside${absent.length ? `; missing: ${absent.join(', ')}` : ''}`);
+
 const signed = [...files.keys()].some((name) => /^META-INF\/.*\.(RSA|EC|DSA)$/.test(name));
 if (!signed) {
-  if (allowUnsigned) console.log('NOTE  not signed: Google Play will refuse this file');
+  if (allowUnsigned) say('NOTE  not signed: Google Play will refuse this file');
   else check(false, 'not signed: Google Play will refuse this file');
 } else {
   const verified = spawnSync('jarsigner', ['-verify', path], { encoding: 'utf8' });
   const certificate = spawnSync('keytool', ['-printcert', '-jarfile', path], { encoding: 'utf8' }).stdout ?? '';
   check(/jar verified/.test(verified.stdout ?? ''), 'signature is intact');
   check(!/CN=Android Debug/.test(certificate) && /SHA256:/.test(certificate), `signed by ${/Owner: (.*)/.exec(certificate)?.[1]?.trim() ?? 'unknown'}`);
-  console.log(`      ${/SHA256: .*/.exec(certificate)?.[0] ?? ''}`);
+  say(`      ${/SHA256: .*/.exec(certificate)?.[0] ?? ''}\n      ${/Valid from: .*/.exec(certificate)?.[0] ?? ''}`);
 }
-console.log(failed ? '\nNOT ready.' : signed ? '\nAll checks passed.' : '\nContents pass, but the bundle is NOT SIGNED and cannot be uploaded.');
+say(failed ? '\nNOT ready.' : signed ? '\nAll checks passed.' : '\nContents pass, but the bundle is NOT SIGNED and cannot be uploaded.');
 process.exitCode = failed ? 1 : 0;
+if (report) {
+  const git = (...command) => spawnSync('git', command, { cwd: repo, encoding: 'utf8' }).stdout.trim();
+  writeFileSync(report, `# Release bundle check
+
+Written by \`tools/verify_release.mjs\` on ${new Date().toLocaleString('sv')}. Do not edit: run the command again.
+
+Source: commit \`${git('rev-parse', '--short', 'HEAD')}\`${git('status', '--porcelain') ? ' plus uncommitted changes' : ''}.
+
+\`\`\`powershell
+node tools/verify_release.mjs${allowUnsigned ? ' --allow-unsigned' : ''}
+\`\`\`
+
+\`\`\`text
+${lines.join('\n').trim()}
+\`\`\`
+`);
+}

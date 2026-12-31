@@ -154,8 +154,8 @@ def main():
             {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}.items()]
     jobs.append((REPO / 'assets/branding/bop.png', picture(420, '18 18 72 72', svg(bop('#8F73F0'))), 420, 420, 'RGBA'))
     jobs += [(REPO / f'assets/games/{k}.png', picture(288, '0 0 96 96', v), 288, 288, 'RGBA') for k, v in GAMES.items()]
-    jobs.append((REPO / 'docs/releases/store/icon-512.png', icon(512), 512, 512, 'RGBA'))
-    jobs.append((REPO / 'docs/releases/store/feature-graphic.png', feature(), 1024, 500, 'RGB'))
+    jobs.append((REPO / 'docs/releases/store-assets/icon-512.png', icon(512), 512, 512, 'RGBA'))
+    jobs.append((REPO / 'docs/releases/store-assets/feature-graphic.png', feature(), 1024, 500, 'RGB'))
     if len(sys.argv) > 1:
         jobs.append((Path(sys.argv[1]), preview(), 900, 650, 'RGB'))
     top, html = 0, '<style>body{margin:0}svg{display:block}div{position:absolute;left:0}</style>'

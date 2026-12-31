@@ -20,7 +20,7 @@ class _Returning implements PreferenceStore {
 /// The published text without Markdown, one line per paragraph.
 List<String> _published() => [
   for (final line
-      in File('docs/legal/PRIVACY_POLICY_DRAFT.md')
+      in File('docs/releases/PRIVACY_POLICY_DRAFT.md')
           .readAsStringSync()
           .replaceAll('\r\n', '\n')
           .split('\n---\n')[1]

@@ -1,8 +1,8 @@
 # Offline app: phone test procedure
 
-**Status: not run on a phone.** No phone was connected during Phase 6. An emulator was used instead; see the [report](PHASE_6_REPORT.md#15-physical-device-testing). For online play, use the separate [multiplayer plan](../phases/phase-5/DEVICE_TEST_PLAN.md).
+**Status: not run on a phone. Blocked.** No phone was connected during Phase 6 or 7. An emulator was used instead; see the [Phase 7 report](PHASE_7_REPORT.md#10-physical-device-testing). For online play, use the separate [multiplayer plan](../phases/phase-5/DEVICE_TEST_PLAN.md).
 
-Use at least two phones: one small or older (Android 7 to 10) and one recent (Android 13 or later). Record model, Android version, date and tester. Use made-up names.
+Use at least two phones: one small or older (Android 7 to 10) and one recent (Android 13 or later). Record maker, model, Android version, date and tester. Use made-up names. The same phone can also pass Google's [real phone check](PLAY_CONSOLE_CHECKLIST.md#account) for new personal accounts, if it has Android 10 or later.
 
 ## Install
 
@@ -46,6 +46,12 @@ Write Pass, Fail or Not run, with a screenshot for every Fail.
 | 16 | Airplane mode on: do tests 4 to 6 again | No difference at all | |
 | 17 | Settings > Apps > BopBop > Permissions, and Mobile data | No permissions; no data used | |
 | 18 | Clear the app's storage, open the app | The introduction appears again | |
+| 19 | With three-button navigation, scroll Settings and the privacy policy to the end | The last line is above the buttons | |
+| 20 | Phone with a camera hole: turn it sideways and open every page | No text under the camera | |
+| 21 | Add eight players without names on a small phone, press Start game | The page jumps up and shows what is wrong | |
+| 22 | Tap a name field and an answer field | No suggestion to fill in your real name, email or password | |
+| 23 | Play one game ten times in a row | No slowdown, no crash | |
+| 24 | Open several large apps during a round, then return to BopBop | The round is still there, or Home opens cleanly if Android closed the app. No crash. | |
 
 ## Look for crashes
 

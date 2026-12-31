@@ -45,7 +45,7 @@ docs/phases/        Phase completion records
 backend/firebase/   Trusted online backend and its tests (local emulators)
 online/             The app with online play, for local testing. Holds all Firebase code.
 assets/             Mascot and game characters, drawn by tools/branding/
-tools/              Brand artwork, release bundle check, provider experiments
+tools/              Brand artwork, signing, release bundle check, provider experiments
 docs/releases/      Offline release: report, store listing, signing, privacy
 docs/templates/     Reusable phase README template
 ```
@@ -80,7 +80,7 @@ Android-first staged release plan and Play Console prerequisites are in [release
 
 ## Phase status
 
-- Current phase: **Phase 6 — Offline launch readiness** (partial: no production key, no phone test, owner and legal items open). See the [Phase 6 report](docs/releases/PHASE_6_REPORT.md).
+- Current phase: **Phase 7 — Google Play release preparation** (partial: no production key, no phone test, owner and legal items open). See the [Phase 7 report](docs/releases/PHASE_7_REPORT.md) and the [decisions for the owner](docs/releases/PHASE_7_OWNER_DECISIONS.md). Before it: [Phase 6](docs/releases/PHASE_6_REPORT.md).
 - Online multiplayer: see the [Phase 4](docs/phases/phase-4/README.md) and [Phase 5](docs/phases/phase-5/README.md) reports. Not deployed, and not part of the Play Store app.
 - Phase 1 validation was recorded as partial; the current environment now reports all Android SDK licenses accepted. Package ID ownership and release decisions remain open.
 - See the [Phase 2 report](docs/phases/phase-2/README.md) for implementation and validation status.

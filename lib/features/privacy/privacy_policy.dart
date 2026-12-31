@@ -1,5 +1,5 @@
 /// The offline app's privacy policy. The same text is published on the web from
-/// docs/legal/PRIVACY_POLICY_DRAFT.md, and a test keeps the two equal.
+/// docs/releases/PRIVACY_POLICY_DRAFT.md, and a test keeps the two equal.
 ///
 /// Fill these in before release. While any value is still in square brackets,
 /// the app marks the policy as a draft.
@@ -50,6 +50,7 @@ const privacyPolicy = [
   PolicySection('Things outside the app', [
     '• Google Play provides the download and handles information under Google’s privacy policy (policies.google.com/privacy). Google may show us general statistics and crash reports, depending on your device settings. We use them only to fix and improve the app.',
     '• Your keyboard may be made by another company, with its own privacy policy.',
+    '• If you copy text, or use the choices Android shows for selected text, such as Share, the app you pick receives that text.',
     '• If you email us, we receive your email address and what you write. We use them only to reply to you and to fix problems. We delete them after $_emailsKept.',
   ]),
   PolicySection('Children', [

@@ -2,11 +2,22 @@
 
 **Status: no production key exists.** Only the owner may create it. Until then `flutter build appbundle --release` makes an **unsigned** bundle, which Google Play refuses. It is never signed with the debug key.
 
-Google Play uses two keys. You keep the **upload key** and sign each bundle with it. Google keeps the **app signing key** and signs what people install. If you lose the upload key, Google can [reset it](https://support.google.com/googleplay/android-developer/answer/9842756). It must be RSA, 2048 bits or longer.
+Run every step yourself, in PowerShell on your own computer. Never paste the password into a chat, a ticket or a command.
 
-## 1. Create the upload key (once)
+## How Google Play signing works
 
-Keep it outside the project. The command asks for a password and a name, so nothing secret ends up in the command history.
+There are two keys. With [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756):
+
+- You keep the **upload key** and sign each bundle with it. It must be RSA, 2048 bits or longer.
+- Google makes and keeps the **app signing key**, and signs what people install. For a new app, leave Google's default choice.
+
+If you lose the upload key, Google can replace it on request. That takes time, so keep a backup.
+
+## 1. Choose and store a password
+
+Let a password manager create one of 20 or more characters, and save it there first. Avoid quotation marks and `\`, which some tools misread.
+
+## 2. Create the upload key (once)
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\bopbop-keys"
@@ -16,13 +27,46 @@ New-Item -ItemType Directory -Force "$HOME\bopbop-keys"
 keytool -genkeypair -v -storetype PKCS12 -keystore "$HOME\bopbop-keys\upload.p12" -alias upload -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Then store a copy of the file and its password in two safe places, such as a password manager and an offline drive.
+`keytool` asks for the password and a name, so neither ends up in the command history. The name is stored in the certificate; use your developer name. The key lasts about 27 years. Google needs it to be [valid after October 22, 2033](https://developer.android.com/studio/publish/app-signing).
 
-## 2. Tell the build where it is
+Let only your Windows account read the folder:
 
-Use **one** of these. If both exist, the environment variables win.
+```powershell
+icacls "$HOME\bopbop-keys" /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F"
+```
 
-**A file:** create `android/key.properties`. Git ignores it. Use forward slashes, and the same password twice, because this kind of key file has only one.
+## 3. Check the certificate
+
+```powershell
+keytool -list -v -keystore "$HOME\bopbop-keys\upload.p12" -alias upload
+```
+
+Expect `4096-bit RSA`, a date after 2033, and your name, not `Android Debug`. Write down the **SHA-256** line. It is not secret.
+
+## 4. Back up
+
+- Copy `upload.p12` to an encrypted USB drive that you keep somewhere else.
+- Keep the password in the password manager, not on that drive.
+- Test the backup once: run step 3 on the copy.
+- Do not email the key or put it in a shared folder or in Git.
+
+## 5. Build and check
+
+Recommended. It asks for the password, keeps it out of files and history, builds, and then checks the result:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\signing\build_release.ps1
+```
+
+It must end with `All checks passed.` Compare the SHA-256 beside "signed by" with the one from step 3.
+
+While Gradle stays open in the background, it can hold the password in memory. Restart the computer, or run `.\gradlew --stop` in `android`, if others use it.
+
+### Other ways to give the build the key
+
+Environment variables, for a build server: `BOPBOP_STORE_FILE`, `BOPBOP_STORE_PASSWORD`, `BOPBOP_KEY_ALIAS`, `BOPBOP_KEY_PASSWORD`. They win over the file below.
+
+A file, `android/key.properties`. Git ignores it, but the password is in it as plain text, so prefer the script. Use forward slashes, and the same password twice.
 
 ```properties
 storeFile=C:/Users/YOUR NAME/bopbop-keys/upload.p12
@@ -31,25 +75,37 @@ keyAlias=upload
 keyPassword=...
 ```
 
-**Environment variables**, for a build server: `BOPBOP_STORE_FILE`, `BOPBOP_STORE_PASSWORD`, `BOPBOP_KEY_ALIAS`, `BOPBOP_KEY_PASSWORD`.
+If you call `flutter build` yourself and the Windows user name contains a space, set the [Java option](../../backend/firebase/README.md#if-java-reports-unable-to-establish-loopback-connection) first.
 
-The build stops, naming what is wrong but never showing a value, when a setting is missing, the file does not exist, or the key is Android's debug key.
+## 6. In Play Console
 
-## 3. Build and check
+1. Create the app and open internal testing. Accept Play App Signing with a Google-made key.
+2. Upload the bundle. The first one tells Google which upload key is yours.
+3. On the app signing page, compare the **upload key certificate** with step 3.
 
-Raise the number after `+` in the `version` line of `pubspec.yaml` before every upload. If the Windows user name contains a space, set the [Java option](../../backend/firebase/README.md#if-java-reports-unable-to-establish-loopback-connection) first.
+Raise the number after `+` in `pubspec.yaml` before every later upload.
+
+## What the build refuses
+
+It stops within seconds and never prints a value:
+
+| Problem | Message begins |
+|---|---|
+| A setting is missing | The upload key is incomplete |
+| No such file | storeFile does not point to an existing file |
+| Wrong password, or not a key file | The key file cannot be opened / The key cannot be opened |
+| Wrong name | The key file has no key with the name given in keyAlias |
+| Key inside the project folder | Keep the upload key outside the project folder |
+| Android's debug key, even renamed | The Android debug key must not sign a release |
+| Not RSA, or under 2048 bits | Google Play needs an RSA upload key |
+| Ends before October 23, 2033 | Google Play needs a key that is valid |
+
+## If the key or password leaks
+
+Make a new key (step 2, another file name). In Play Console, on the app signing page, choose **Request upload key reset** and send the certificate that this writes:
 
 ```powershell
-flutter build appbundle --release
+keytool -exportcert -rfc -keystore "$HOME\bopbop-keys\upload-new.p12" -alias upload -file "$HOME\bopbop-keys\upload-new.pem"
 ```
 
-```powershell
-node tools/verify_release.mjs
-```
-
-The second command reads the finished bundle and must end with `All checks passed.` It checks the signature, ID, version, API levels, permissions, backups, age of the file, 16 KB pages, and that no online, ads or tracking code is inside. Compare the SHA-256 it prints with the upload certificate shown in Play Console.
-
-## Never
-
-- Commit the key, its passwords or `key.properties`, or paste them into chat, tickets or screenshots.
-- Reuse the upload key for another app.
+People who installed the app are not affected, because Google's key signs what they get.

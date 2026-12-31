@@ -74,33 +74,35 @@ class GameCatalogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Pick a game')),
-      body: ListView(
-        padding: AppSpacing.page(context),
-        children: [
-          Text(
-            'Four ways to get the laughs going.',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (OnlineEntry.available(context)) ...[
-            AppCard(
-              onTap: () => Navigator.of(context).pushNamed(AppRoutes.online),
-              child: const Row(
-                children: [
-                  Icon(Icons.wifi_rounded),
-                  SizedBox(width: AppSpacing.md),
-                  Expanded(child: Text('Play online with friends')),
-                  Icon(Icons.chevron_right_rounded),
-                ],
-              ),
+      body: SafeArea(
+        child: ListView(
+          padding: AppSpacing.page(context),
+          children: [
+            Text(
+              'Four ways to get the laughs going.',
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpacing.md),
+            if (OnlineEntry.available(context)) ...[
+              AppCard(
+                onTap: () => Navigator.of(context).pushNamed(AppRoutes.online),
+                child: const Row(
+                  children: [
+                    Icon(Icons.wifi_rounded),
+                    SizedBox(width: AppSpacing.md),
+                    Expanded(child: Text('Play online with friends')),
+                    Icon(Icons.chevron_right_rounded),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
+            for (final game in bopBopGames) ...[
+              _GameCard(game: game),
+              const SizedBox(height: AppSpacing.md),
+            ],
           ],
-          for (final game in bopBopGames) ...[
-            _GameCard(game: game),
-            const SizedBox(height: AppSpacing.md),
-          ],
-        ],
+        ),
       ),
       bottomNavigationBar: const MainNavigationBar(selectedIndex: 1),
     );

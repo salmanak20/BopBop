@@ -1,6 +1,6 @@
 # Privacy policy: facts and requirements
 
-**Status: facts for the owner and a lawyer.** This is not a policy, not legal advice, and not a statement of compliance. The policy text itself is a [separate draft](../legal/PRIVACY_POLICY_DRAFT.md), also shown in the app and marked there as a draft.
+**Status: facts for the owner and a lawyer.** This is not a policy, not legal advice, and not a statement of compliance. The policy text itself is a [separate draft](PRIVACY_POLICY_DRAFT.md), also shown in the app and marked there as a draft.
 
 ## What the offline app stores
 
@@ -21,6 +21,10 @@ After the emulator games, the settings file held only the first entry, because n
 **Backups:** off, both to the cloud and to a new phone, so the settings are not copied.
 
 **The keyboard** belongs to the device, not to BopBop. The app asks it not to learn from what is typed. A keyboard may ignore that.
+
+**Autofill** is off for names and answers since Phase 7. Before, Android's autofill service, usually Google's, could read those fields.
+
+**Copy and Share.** Android's menu for selected text lets a player copy it or send it to another app. The policy draft says so.
 
 ## What Google asks of the policy
 

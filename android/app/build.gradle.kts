@@ -1,3 +1,9 @@
+import java.io.IOException
+import java.security.GeneralSecurityException
+import java.security.KeyStore
+import java.security.cert.X509Certificate
+import java.security.interfaces.RSAPublicKey
+import java.time.Instant
 import java.util.Properties
 
 plugins {
@@ -29,8 +35,30 @@ if (hasUploadKey) {
     if (missing.isNotEmpty()) throw GradleException("The upload key is incomplete. Missing: $missing")
     val store = file(uploadKey.getValue("storeFile"))
     if (!store.isFile) throw GradleException("storeFile does not point to an existing file.")
-    if (store.name == "debug.keystore" || uploadKey["keyAlias"].equals("androiddebugkey", ignoreCase = true)) {
+    if (store.canonicalFile.startsWith(rootProject.projectDir.parentFile.canonicalFile)) {
+        throw GradleException("Keep the upload key outside the project folder, so it can never be committed.")
+    }
+    // Open the key now: a mistake then stops the build in seconds, not after minutes.
+    val certificate = try {
+        val keys = KeyStore.getInstance(store, uploadKey.getValue("storePassword").toCharArray())
+        val alias = uploadKey.getValue("keyAlias")
+        if (!keys.isKeyEntry(alias)) throw GradleException("The key file has no key with the name given in keyAlias.")
+        keys.getKey(alias, uploadKey.getValue("keyPassword").toCharArray())
+        keys.getCertificate(alias) as X509Certificate
+    } catch (_: IOException) {
+        throw GradleException("The key file cannot be opened: wrong storePassword, or not a key file.")
+    } catch (_: GeneralSecurityException) {
+        throw GradleException("The key cannot be opened: wrong keyPassword, or not a key file.")
+    }
+    if ("CN=Android Debug" in certificate.subjectX500Principal.name) {
         throw GradleException("The Android debug key must not sign a release.")
+    }
+    // Google Play's own limits for keys.
+    if (((certificate.publicKey as? RSAPublicKey)?.modulus?.bitLength() ?: 0) < 2048) {
+        throw GradleException("Google Play needs an RSA upload key of at least 2048 bits.")
+    }
+    if (certificate.notAfter.toInstant() <= Instant.parse("2033-10-23T00:00:00Z")) {
+        throw GradleException("Google Play needs a key that is valid until after October 22, 2033.")
     }
 }
 

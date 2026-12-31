@@ -41,8 +41,10 @@ class GameAnswerField extends StatelessWidget {
       return TextField(
         controller: controller,
         inputFormatters: const [GameTextLimit(limit)],
-        // Names and answers are not for the keyboard to remember.
+        // Names and answers are not for the keyboard to remember, nor for the
+        // phone's autofill service to read. Null turns autofill off.
         enableIMEPersonalizedLearning: false,
+        autofillHints: null,
         minLines: 3,
         maxLines: 6,
         textCapitalization: TextCapitalization.sentences,

@@ -5,6 +5,8 @@ All notable project changes are recorded here. This project has not released sof
 ## [Unreleased]
 
 ### Added
+- `tools/signing/build_release.ps1`, which asks for the upload key password, builds the Play Store bundle and checks it, without writing the password anywhere.
+- Phase 7 documents: owner decisions, Play Console checklist, data safety worksheet, bundle check and store graphics list.
 - BopBop's own artwork: a mascot, a character for each game, an adaptive and themed launcher icon, and a matching splash screen. `tools/branding/generate.py` draws all of it.
 - A question before leaving a game in progress, readable report reasons with a Cancel button, and an open-source licenses page.
 - `tools/verify_release.mjs`, which inspects a built release bundle.
@@ -24,6 +26,11 @@ All notable project changes are recorded here. This project has not released sof
 - Phase 2 implementation and limitations report.
 
 ### Changed
+- Release builds open and check the upload key first: wrong password, wrong name, debug key, weak or short-lived key, or a key inside the project stops the build at once.
+- Android's autofill service no longer reads nicknames and answers.
+- The privacy policy draft and screen mention Android's own Copy and Share choices for selected text.
+- The bundle check also records size and SHA-256, and compares libraries and pictures.
+- The privacy policy draft moved to `docs/releases/`, and the store graphics to `docs/releases/store-assets/`.
 - Release builds are left unsigned without the owner's upload key. They used to fall back to the debug key. The key can also come from environment variables.
 - Nothing reachable from the Play Store app imports online code any more. The online test app has its own name and application ID.
 - Gradle uses at most 2 GB of memory, so Android builds fit a computer with 8 GB.
@@ -35,6 +42,12 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- Solo Slang Clash no longer offers to remove the only player.
+- A mistake in the player names is always brought into view, also with a long list on a small phone.
+- Screen readers no longer read the progress bar as a bare number.
+- No green frame around the app when a physical keyboard is used.
+- The first turn and a replay start at the top of the screen.
+- Pages no longer end under the system buttons, or run under a camera cutout at the side.
 - Judge-a-Lot's instructions described different rules from the ones the game uses.
 - A tied round names everyone who scored, not only the first player.
 - A quick double tap no longer answers or votes for the next player.
