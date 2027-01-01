@@ -4,6 +4,8 @@ import 'package:bopbop/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/in_order.dart';
+
 void main() {
   testWidgets(
     'all game instruction screens render in both themes on narrow screens',
@@ -18,7 +20,7 @@ void main() {
           await tester.pumpWidget(
             MaterialApp(
               theme: theme,
-              home: GamePlayScreen(game: game),
+              home: GamePlayScreen(game: game, random: const InOrder()),
             ),
           );
           await tester.pumpAndSettle();
@@ -37,7 +39,11 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(MaterialApp(home: GamePlayScreen(game: game)));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GamePlayScreen(game: game, random: const InOrder()),
+        ),
+      );
 
       await tester.ensureVisible(find.text('Set up players'));
       await tester.tap(find.text('Set up players'));
@@ -126,7 +132,11 @@ void main() {
     testWidgets(
       '${game.name} solo interaction completes, scores, and replays',
       (tester) async {
-        await tester.pumpWidget(MaterialApp(home: GamePlayScreen(game: game)));
+        await tester.pumpWidget(
+          MaterialApp(
+            home: GamePlayScreen(game: game, random: const InOrder()),
+          ),
+        );
         await tester.tap(find.text('Play solo'));
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextField).first, 'Solo');
@@ -163,7 +173,11 @@ void main() {
     tester,
   ) async {
     final game = bopBopGames.firstWhere((g) => g.name == 'Wrongos');
-    await tester.pumpWidget(MaterialApp(home: GamePlayScreen(game: game)));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GamePlayScreen(game: game, random: const InOrder()),
+      ),
+    );
     await tester.tap(find.text('Set up players'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'Alex');
@@ -192,7 +206,11 @@ void main() {
     'removing reported entry exposes skip vote and completes safely',
     (tester) async {
       final game = bopBopGames.firstWhere((g) => g.name == 'Wrongos');
-      await tester.pumpWidget(MaterialApp(home: GamePlayScreen(game: game)));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GamePlayScreen(game: game, random: const InOrder()),
+        ),
+      );
       await tester.tap(find.text('Set up players'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).at(0), 'Alex');

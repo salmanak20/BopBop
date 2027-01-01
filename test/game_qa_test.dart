@@ -7,6 +7,8 @@ import 'package:bopbop/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/in_order.dart';
+
 class _Returning implements PreferenceStore {
   @override
   Future<bool> onboardingComplete() async => true;
@@ -45,7 +47,7 @@ Future<void> _setUp(
         ).copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
-      home: GamePlayScreen(game: _game(game)),
+      home: GamePlayScreen(game: _game(game), random: const InOrder()),
     ),
   );
   await tester.pumpAndSettle();

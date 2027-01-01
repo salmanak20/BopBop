@@ -51,7 +51,7 @@
 | Explanation after every Slang Clash answer | Yes |
 | Solo differs from group play | Yes, so the description says so |
 
-**Do not add:** online play, safety claims, suitability for children, awards, reviews, numbers of games or prompts beyond what is there, or that the content changes between games. Each game repeats the same prompts today.
+**Do not add:** online play, safety claims, suitability for children, awards, reviews, numbers of games or prompts beyond what is there, or that every game is new. Questions and choices now come in a random order, but only Slang Clash has more questions (five) than one game uses (three).
 
 ### Google's wording rules
 

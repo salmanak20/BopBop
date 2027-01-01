@@ -5,7 +5,7 @@
 Players or mixed teams guess meanings of slang, idioms and cultural expressions. Team identity is chosen by players, never assigned from age or personal data. Include regional context, alternate accepted meanings and a respectful explanation after each round. Avoid presenting one culture or generation as a joke; review terms with regional editors and age-appropriate reviewers, and allow players to report offensive content. Private room or solo quiz; inclusive individual/team scoring. Locale coverage and editorial review remain open.
 
 ## Phase 2 local implementation
-Solo or pass-and-play supports 1–8 distinct nicknames. Three rounds show authored multiple-choice idiom/slang questions, award one point for the intended answer, and reveal a brief explanation before continuing. Bundled prompts avoid age-based team assignment and note that usage varies by context. The initial pack is English-only and not yet reviewed by regional editors; broader locale claims and expanded slang content are deferred.
+Solo or pass-and-play supports 1–8 distinct nicknames. Three rounds show authored multiple-choice idiom/slang questions, award one point for the intended answer, and reveal a brief explanation before continuing. Each game draws three of the five questions at random and mixes their choices. Bundled prompts avoid age-based team assignment and note that usage varies by context. The initial pack is English-only and not yet reviewed by regional editors; broader locale claims and expanded slang content are deferred.
 
 ## Known limitation: turns are uneven
 

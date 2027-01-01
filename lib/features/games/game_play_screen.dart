@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../../shared/widgets/app_button.dart';
@@ -11,8 +13,11 @@ import 'game_text_field.dart';
 import 'game_turn.dart';
 
 class GamePlayScreen extends StatefulWidget {
-  const GamePlayScreen({required this.game, super.key});
+  const GamePlayScreen({required this.game, this.random, super.key});
   final GameSummary game;
+
+  /// Orders questions and choices. Tests pass their own; the app does not.
+  final Random? random;
 
   @override
   State<GamePlayScreen> createState() => _GamePlayScreenState();
@@ -25,6 +30,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
   ];
   final TextEditingController _answerController = TextEditingController();
   GameSession? _session;
+  late final Random _random = widget.random ?? Random();
   bool _showSetup = false;
   bool _solo = false;
   String? _error;
@@ -57,6 +63,7 @@ class _GamePlayScreenState extends State<GamePlayScreen> {
             .map((controller) => controller.text)
             .toList(),
         solo: _solo,
+        random: _random,
       );
       _error = null;
       _showSetup = false;

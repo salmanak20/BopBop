@@ -24,7 +24,7 @@ No emulator was started in this phase.
 | Offline use | **Blocked** | The bundle has no internet permission; Phase 8 emulator in airplane mode |
 | Crashes and layout | **Blocked** | Automated layout tests in this phase; Phase 8 emulator |
 
-The Phase 8 emulator results were recorded before this phase changed two lines of text: the Support line in Settings and the contact email in the privacy policy. Check both on the phone.
+The Phase 8 emulator results were recorded before this phase added the contact email (Settings and privacy policy) and began mixing questions and choices. Check both on the phone: test B15 in the procedure covers the second.
 
 ## The version to test
 
@@ -32,7 +32,7 @@ The Phase 8 emulator results were recorded before this phase changed two lines o
 |---|---|
 | File | `build/qa/bopbop-qa-0.1.0+1.apk`, built in this phase with `node tools/qa_apk.mjs` |
 | Size | 31,789,914 bytes |
-| SHA-256 | `529e8c5c53afbfeec9bd359f89c5d7e4cf39415d7bbddf3373b9eb1487a838de` |
+| SHA-256 | `eff1edeb54883571424b30b14c3d368450f6e72263099002fb2cb531a245fe62` |
 | Signed with | Android debug key: testing only, Google Play refuses it |
 
 To unblock, [connect a phone](DEVICE_TEST_PROCEDURE.md#1-connect-the-phone), then fill in the tables of the [procedure](DEVICE_TEST_PROCEDURE.md).

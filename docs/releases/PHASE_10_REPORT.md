@@ -38,7 +38,15 @@ Approved by the owner in the Phase 10 instructions, 2027-01-01.
 | New `tools/verify_release.test.mjs`, 27 tests | The checker had no automated tests |
 | Release documents | Approved values and Phase 10 state |
 
-No game rule, game screen, package, application ID or version was changed. Online play was not activated and nothing was deployed.
+No package, application ID or version was changed. Online play was not activated and nothing was deployed.
+
+### Fixed after the first Phase 10 commit
+
+Reading the game code showed that **the right answer was always the top choice** in Slang Clash and in solo Judge-a-Lot and Wrongos, and that Slang Clash questions 4 and 5 never appeared. The first version of this report missed both. The owner asked for the fix on 2027-01-01.
+
+- The app now mixes the choices and draws the questions in a random order for each game.
+- Scoring, turns and rounds are unchanged. The online rules keep the written order, so their parity tests still apply.
+- Judge-a-Lot, Wrongos and Roast-a-Thing still have only three prompts each: every game uses all three, in another order.
 
 ## 4. Automated tests
 
@@ -48,7 +56,7 @@ No game rule, game screen, package, application ID or version was changed. Onlin
 |---|---|
 | `flutter pub get` | Succeeded. 16 packages have newer versions that the constraints do not allow. |
 | `flutter analyze --no-pub` | No issues |
-| `flutter test --no-pub --reporter expanded` | 139 of 139 passed |
+| `flutter test --no-pub --reporter expanded` | 146 of 146 passed, 7 of them new in `test/game_shuffle_test.dart` |
 | `npm test --prefix backend/firebase/functions` | 34 of 34 passed |
 | `firebase emulators:exec --only "auth,firestore,functions" --project demo-bopbop --config backend/firebase/firebase.json "node --test backend/firebase/test/ backend/firebase/functions/test/"` | 89 of 89 passed (includes the 34 above). Local emulators only. |
 | `flutter analyze --no-pub` and `flutter test --no-pub` in `online` | No issues; 6 of 6 passed |
@@ -56,7 +64,7 @@ No game rule, game screen, package, application ID or version was changed. Onlin
 | The same 27 tests against the Phase 9 checker | 16 passed, 11 failed: the gaps in section 3 |
 | `git diff --check` | Passed (only line-ending notices) |
 
-No existing test was changed. While writing the new tests, one failed because `keytool` reads an alias called `debug` as a switch; the test now uses another alias.
+Three existing test files now give the game screen a source that keeps the written order; what they check is unchanged. The backend emulator tests were run before the question fix, which changes no backend code. While writing the new tests, one failed because `keytool` reads an alias called `debug` as a switch; the test now uses another alias.
 
 ## 5. Production signing: **Blocked**
 
@@ -88,9 +96,9 @@ The project has no GitHub Actions workflows, so no secret can reach their logs. 
 | | Release bundle | Test version for phones |
 |---|---|---|
 | File in `build/` | `app/outputs/bundle/release/app-release.aab` | `qa/bopbop-qa-0.1.0+1.apk` |
-| Size in bytes | 42,210,016 | 31,789,914 |
+| Size in bytes | 42,217,688 | 31,789,914 |
 | Signed with | **Nothing**: Google Play refuses it | Android debug key: testing only |
-| SHA-256 | `4487e8c383bad47847fb1889b82b7f5ace3b12b349948822226b357033d2e918` | `529e8c5c53afbfeec9bd359f89c5d7e4cf39415d7bbddf3373b9eb1487a838de` |
+| SHA-256 | `953e350dc4a206a29aa76c60b95aaa9ebb13f017d22568b3fba8e05ef810f312` | `eff1edeb54883571424b30b14c3d368450f6e72263099002fb2cb531a245fe62` |
 
 Commands: `flutter build appbundle --release`, `node tools/qa_apk.mjs`.
 
@@ -109,7 +117,7 @@ No phone was connected. See the [device report](PHASE_10_DEVICE_TEST_REPORT.md).
 |---|---|
 | Application identity | **Verified** |
 | Name, short (71 of 80) and full (942 of 4,000) description | **Completed** draft, **awaiting owner** approval |
-| Icon 512 × 512, feature graphic 1,024 × 500, six screenshots 1,080 × 1,920 | **Verified** sizes, **awaiting owner** approval. The screenshots show no screen changed in this phase. |
+| Icon 512 × 512, feature graphic 1,024 × 500, six screenshots 1,080 × 1,920 | **Verified** sizes, **awaiting owner** approval. They were taken before choices were mixed; the screens look the same, only the order of choices can differ. |
 | Release notes (253 of 500) | **Completed** |
 | Tester invitation and feedback form | **Completed**, with the support email. Test link and date are filled in by the owner. |
 | Public contact email | **Completed** in the documents |

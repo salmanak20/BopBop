@@ -91,6 +91,7 @@ Write Pass, Fail or Not run, with a screenshot for every Fail. **Must** tests ha
 | B12 | | Eight players without names, press Start game | The page jumps up and shows what is wrong | |
 | B13 | | Play one game ten times in a row | No slowdown, no crash | |
 | B14 | | Write ordinary jokes for five minutes | Note every ordinary sentence that the app refuses | |
+| B15 | Must | Play solo Slang Clash five times | The order of questions changes, and the right answer is not always on top. The result names the right answer. | |
 
 ### C. Accessibility
 

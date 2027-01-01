@@ -51,6 +51,7 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- The right answer is no longer always the top choice in Slang Clash and solo Judge-a-Lot and Wrongos. Questions come in a random order, so all five Slang Clash questions can appear.
 - The bundle check accepted a bundle signed by the expected key and also by another one. Without an expected fingerprint it no longer says that all checks passed.
 - The bundle check refuses an unsigned bundle with added bytes or missing app code, and explains why it refuses an APK or a file that is not a bundle.
 - The bundle check refuses a signed bundle from which a file was removed, or to which bytes were added at the end. It used to accept both.

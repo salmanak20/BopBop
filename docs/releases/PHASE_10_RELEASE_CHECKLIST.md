@@ -14,7 +14,7 @@
 | No debug-key fallback | `gradlew :app:signingReport`: release `Config: null` | **Verified** |
 | Bad signing setups refused | [Report, section 5](PHASE_10_REPORT.md#5-production-signing-blocked) | **Verified** |
 | Release checker tests | `node --test tools/verify_release.test.mjs`: 27 of 27 | **Verified** |
-| App tests and analysis | `flutter analyze`; `flutter test`: 139 of 139 | **Verified** |
+| App tests and analysis | `flutter analyze`; `flutter test`: 146 of 146 | **Verified** |
 | Contact email | In app, policy draft and listing draft | **Completed** |
 | Mailbox reachable | Send a test message | **Awaiting owner** |
 | Upload key and backup | [Signing guide](ANDROID_SIGNING.md) | **Blocked** |

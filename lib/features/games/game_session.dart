@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'content_safety.dart';
 
 enum GameKind { judgeALot, wrongos, slangClash, roastAThing }
@@ -22,10 +24,27 @@ class GamePrompt {
   final String text;
   final List<String> choices;
   final int? answerIndex;
+
+  /// The same question with its choices in another order.
+  GamePrompt _shuffled(Random random) {
+    if (choices.isEmpty) return this;
+    final order = List.generate(choices.length, (i) => i)..shuffle(random);
+    return GamePrompt(
+      text,
+      choices: [for (final i in order) choices[i]],
+      answerIndex: order.indexOf(answerIndex!),
+    );
+  }
 }
 
 class GameSession {
-  GameSession._(this.kind, this.players, this.roundCount, this.solo);
+  GameSession._(
+    this.kind,
+    this.players,
+    this.roundCount,
+    this.solo,
+    this._prompts,
+  );
 
   final GameKind kind;
   final List<GamePlayer> players;
@@ -42,18 +61,25 @@ class GameSession {
   bool? slangAnswerWasCorrect;
   final bool solo;
 
+  /// This game's questions, in the order of its rounds.
+  final List<GamePrompt> _prompts;
+
   int get roundNumber => roundIndex + 1;
   int get judgeIndex => roundIndex % players.length;
-  GamePrompt get prompt => _prompts[kind]![roundIndex % _prompts[kind]!.length];
+  GamePrompt get prompt => _prompts[roundIndex % _prompts.length];
   List<int> get answerAuthors => submissions.keys.toList()..sort();
   bool get isSlang => kind == GameKind.slangClash;
   int get expectedSubmissions => isSlang ? 1 : players.length;
 
+  /// With [random], questions are drawn from the whole set in a random order, and
+  /// their choices are mixed. Without it both stay as written, which the online
+  /// rules rely on.
   static GameSession create(
     GameKind kind,
     List<String> names, {
     int rounds = 3,
     bool solo = false,
+    Random? random,
   }) {
     final cleaned = names.map((name) => name.trim()).toList();
     final minimum = solo || kind == GameKind.slangClash ? 1 : 2;
@@ -67,11 +93,17 @@ class GameSession {
       throw ArgumentError('Each player needs a distinct name.');
     }
     if (rounds < 1 || rounds > 10) throw ArgumentError.value(rounds, 'rounds');
+    var prompts = _allPrompts[kind]!;
+    if (random != null) {
+      prompts = [for (final prompt in prompts) prompt._shuffled(random)]
+        ..shuffle(random);
+    }
     final session = GameSession._(
       kind,
       cleaned.map(GamePlayer.new).toList(),
       rounds,
       solo,
+      prompts,
     );
     session.scores.addAll(List<int>.filled(cleaned.length, 0));
     return session;
@@ -273,7 +305,7 @@ class GameSession {
   }
 }
 
-const Map<GameKind, List<GamePrompt>> _prompts = {
+const Map<GameKind, List<GamePrompt>> _allPrompts = {
   GameKind.judgeALot: [
     GamePrompt(
       'The last slice of pizza was saved for later, but someone ate it. Who owes the room an apology?',
