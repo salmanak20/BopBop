@@ -1,5 +1,7 @@
 # Phase 9: what only the owner can do
 
+**Replaced by the [Phase 10 list](PHASE_10_OWNER_ACTIONS.md).** Kept as a record.
+
 **Status: nothing below is done or approved, except where a date is given.** Fill in the last column yourself; an empty cell means no. This list replaces the [Phase 8 list](PHASE_8_OWNER_ACTIONS.md). Codes in brackets are the numbers used in the [Phase 7 decisions](PHASE_7_OWNER_DECISIONS.md), where the background is.
 
 Never send the key or its password to anyone, including an AI assistant.

@@ -1,6 +1,6 @@
 # Signing the Play Store app
 
-**Status: no production key exists (checked again in Phase 9, 2026-12-31).** Only the owner may create it. Until then `flutter build appbundle --release` makes an **unsigned** bundle, which Google Play refuses. It is never signed with the debug key.
+**Status: no production key exists (checked again in Phase 10, 2027-01-01).** Only the owner may create it. Until then `flutter build appbundle --release` makes an **unsigned** bundle, which Google Play refuses. It is never signed with the debug key.
 
 Run every step yourself, in PowerShell on your own computer. Never paste the password into a chat, a ticket or a command.
 
@@ -81,6 +81,8 @@ To check a finished bundle again later, with your own fingerprint:
 node tools/verify_release.mjs --certificate YOUR_SHA_256
 ```
 
+Without `--certificate` the check cannot tell your key from another one. It then ends with `WHICH KEY signed it was not compared`, never with `All checks passed.`
+
 While Gradle stays open in the background, it can hold the password in memory. Restart the computer, or run `.\gradlew --stop` in `android`, if others use it.
 
 ### Changes after signing
@@ -96,7 +98,10 @@ Checked in Phase 9 with a throwaway key, by changing copies of a signed bundle:
 | Bytes added at the end | Refused. **Accepted before Phase 9.** |
 | Signature removed | Refused |
 | Signed with another key than expected | Refused |
+| Signed a second time, with another key beside yours | Refused. **Accepted before Phase 10.** |
 | Packed again, with every file the same | Accepted: the contents and signature are still valid. The SHA-256 differs. |
+
+Since Phase 10 these cases are automated tests: `node --test tools/verify_release.test.mjs`, after a release build. They use throwaway keys that are deleted again.
 
 Upload the file straight after the check. If it was copied or moved in between, run the check again and compare the SHA-256 of the file.
 

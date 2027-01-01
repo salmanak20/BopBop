@@ -5,6 +5,9 @@ All notable project changes are recorded here. This project has not released sof
 ## [Unreleased]
 
 ### Added
+- Phase 10 documents: report, owner actions, release checklist and device test report.
+- The owner's contact email, `support.bopbop@gmail.com`, in Settings and in the privacy policy draft.
+- `tools/verify_release.test.mjs`: automated tests of the bundle check, with changed copies of a built bundle.
 - Phase 9 documents: report, owner actions and device test report. The Play Console checklist separates what Google always asks from what depends on the app or account.
 - `tools/qa_apk.mjs`, which builds the release version for testing on a phone. It is signed with the computer's debug key, so Google Play refuses it.
 - Tests that every page fits split screens, foldables and tablets, also with large text, and that a double tap opens a page only once.
@@ -48,6 +51,8 @@ All notable project changes are recorded here. This project has not released sof
 - The privacy screen describes online play instead when a build enables it.
 
 ### Fixed
+- The bundle check accepted a bundle signed by the expected key and also by another one. Without an expected fingerprint it no longer says that all checks passed.
+- The bundle check refuses an unsigned bundle with added bytes or missing app code, and explains why it refuses an APK or a file that is not a bundle.
 - The bundle check refuses a signed bundle from which a file was removed, or to which bytes were added at the end. It used to accept both.
 - The release documents said the contact email and application ID could wait until the first upload. Google asks for both when the app is created.
 - The store listing draft no longer promises Slang Clash turns for more than three players.

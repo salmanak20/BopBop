@@ -86,10 +86,7 @@ class SettingsScreen extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.support_agent_rounded),
               title: Text('Support'),
-              subtitle: SelectableText(
-                supportEmail ??
-                    'Support contact will be published before release.',
-              ),
+              subtitle: SelectableText(supportEmail),
             ),
           ],
         ),

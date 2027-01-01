@@ -11,10 +11,10 @@
 | Category | — | Recommended: **Games > Casual**. Trivia and Word also exist, but fit only some of the games. **Owner:** confirm. |
 | Tags | Up to 5 | Choose from what Play Console suggests. **Owner.** |
 | Developer name | — | **[OWNER: DEVELOPER NAME]** |
-| Contact email | Required, public | **[OWNER: SUPPORT EMAIL]** |
+| Contact email | Required, public | `support.bopbop@gmail.com` (approved by the owner on 2027-01-01) |
 | Website, phone | Optional | **Owner**, if wanted |
 | Privacy policy | Public web page, not a PDF | **[OWNER: PRIVACY POLICY WEB ADDRESS]** |
-| Countries | — | **Owner**, after legal review |
+| Countries | — | Worldwide (approved by the owner on 2027-01-01). Legal review of the launch countries is still open. |
 
 ### Full description (limit 4,000 characters)
 
@@ -59,7 +59,7 @@
 
 ## Audience and rating
 
-- **Age groups:** 9–12, 13–15, 16–17, 18 and over, decided by the owner on 2026-12-31. Not yet tried with children aged 9–12.
+- **Audience:** mixed, approved by the owner on 2027-01-01. **Age groups:** 9–12, 13–15, 16–17, 18 and over. Not yet tried with children aged 9–12.
 - The cartoon artwork can make Google treat the app as [aimed at children](https://support.google.com/googleplay/android-developer/answer/9867159). The declared groups include children, so the two agree. Keep it that way if either changes.
 - **Content rating:** the owner answers the questionnaire, using the [facts](GOOGLE_PLAY_DATA_SAFETY_WORKSHEET.md#content-rating-facts).
 - **Ads:** recommended answer "No". There is no advertising code in the bundle.

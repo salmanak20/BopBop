@@ -6,7 +6,7 @@
 // --report also writes the result to a Markdown file.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
@@ -27,10 +27,15 @@ const lines = [];
 const say = (text) => { console.log(text); lines.push(text); };
 const check = (ok, text) => { say(`${ok ? 'PASS' : 'FAIL'}  ${text}`); if (!ok) failed = true; };
 
+// A file that cannot be inspected at all stops here, with a reason instead of a crash.
+const stop = (reason) => { console.error(`FAIL  ${reason}\n\nNOT ready.`); process.exit(1); };
+
 // Files in the bundle, from the ZIP central directory.
+if (!existsSync(path) || !statSync(path).isFile()) stop(`there is no bundle at ${path}`);
 const zip = readFileSync(path);
 const files = new Map();
 const end = zip.lastIndexOf(Buffer.from('PK\x05\x06'));
+if (end < 0) stop('not a bundle: the file is not a ZIP archive, or is cut off');
 let at = zip.readUInt32LE(end + 16);
 let entries = 0;
 while (zip.readUInt32LE(at) === 0x02014b50) {
@@ -44,6 +49,9 @@ while (zip.readUInt32LE(at) === 0x02014b50) {
 }
 // Nothing before the first file, between the list and its end, or after it, and no name twice.
 const whole = zip.readUInt32LE(0) === 0x04034b50 && at === end && end + 22 === zip.length && entries === files.size;
+if (!files.has('BundleConfig.pb') || !files.has('base/manifest/AndroidManifest.xml')) {
+  stop(files.has('AndroidManifest.xml') ? 'this is an APK. Google Play needs the Android App Bundle (.aab).' : 'not an Android App Bundle');
+}
 
 // The manifest, stored as an aapt.pb.XmlNode protocol buffer.
 function fields(buffer) {
@@ -120,6 +128,11 @@ for (const [name, read] of files) {
   check(aligned, `16 KB pages: ${name}`);
 }
 
+// Without these the app cannot start on some phones, signed or not.
+const needed = ['base/dex/classes.dex', ...['arm64-v8a', 'armeabi-v7a', 'x86_64'].flatMap((abi) => [`base/lib/${abi}/libapp.so`, `base/lib/${abi}/libflutter.so`])];
+const lost = needed.filter((name) => !files.has(name));
+check(!lost.length, `app code for all three processor types is inside${lost.length ? `; missing: ${lost.join(', ')}` : ''}`);
+
 const libraries = new Set([...files.keys()].filter((name) => name.endsWith('.so')).map((name) => name.split('/').pop()));
 // Flutter, the app itself, and the settings storage of shared_preferences.
 const known = new Set(['libflutter.so', 'libapp.so', 'libdatastore_shared_counter.so']);
@@ -132,7 +145,11 @@ const resources = ['mipmap-anydpi-v26/ic_launcher', 'drawable/ic_launcher_foregr
 const absent = resources.filter((name) => ![...files.keys()].some((file) => file.startsWith('base/res/') && file.replace(/-v\d+(?=\/)/g, '').endsWith(`/${name.replace('-v26', '')}.xml`)));
 check(!absent.length, `launcher icon, themed icon and splash screen are inside${absent.length ? `; missing: ${absent.join(', ')}` : ''}`);
 
-const signed = [...files.keys()].some((name) => /^META-INF\/.*\.(RSA|EC|DSA)$/.test(name));
+// jarsigner never looks past the end of the ZIP, and an unsigned file has nothing else to show a change.
+check(whole, 'nothing was added around the files in the bundle');
+
+const signatures = [...files.keys()].filter((name) => /^META-INF\/[^/]*\.(RSA|EC|DSA)$/.test(name));
+const signed = signatures.length > 0;
 if (!signed) {
   if (allowUnsigned) say('NOTE  not signed: Google Play will refuse this file');
   else check(false, 'not signed: Google Play will refuse this file');
@@ -146,12 +163,15 @@ if (!signed) {
   const list = files.get('META-INF/MANIFEST.MF')?.().toString('utf8').replace(/\r?\n /g, '') ?? '';
   const gone = [...list.matchAll(/^Name: (.*?)\r?$/gm)].map((match) => match[1]).filter((name) => !files.has(name));
   check(list && !gone.length, `no signed file was removed${gone.length ? `; missing: ${gone.join(', ')}` : ''}`);
-  check(whole, 'nothing was added around the files in the bundle');
+  check(signatures.length === 1, `signed by exactly one key${signatures.length === 1 ? '' : `; found: ${signatures.join(', ')}`}`);
   check(!/CN=Android Debug/.test(certificate) && /SHA256:/.test(certificate), `signed by ${/Owner: (.*)/.exec(certificate)?.[1]?.trim() ?? 'unknown'}`);
   if (expected) check(certificate.toUpperCase().includes(`SHA256: ${expected}`), `signed with the expected key ${expected}`);
   say(`      ${/SHA256: .*/.exec(certificate)?.[0] ?? ''}\n      ${/Valid from: .*/.exec(certificate)?.[0] ?? ''}`);
 }
-say(failed ? '\nNOT ready.' : signed ? '\nAll checks passed.' : '\nContents pass, but the bundle is NOT SIGNED and cannot be uploaded.');
+say(failed ? '\nNOT ready.'
+  : !signed ? '\nContents pass, but the bundle is NOT SIGNED and cannot be uploaded.'
+    : expected ? '\nAll checks passed.'
+      : '\nChecks passed, but WHICH KEY signed it was not compared. Run again with --certificate YOUR_SHA_256.');
 process.exitCode = failed ? 1 : 0;
 if (report) {
   const git = (...command) => spawnSync('git', command, { cwd: repo, encoding: 'utf8' }).stdout.trim();

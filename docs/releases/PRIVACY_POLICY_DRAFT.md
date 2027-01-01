@@ -63,7 +63,7 @@ If the app starts to handle information differently, we will update this policy 
 ## Contact
 
 **[DEVELOPER NAME]**
-Email: **[PRIVACY OR SUPPORT EMAIL]**
+Email: **support.bopbop@gmail.com**
 **[POSTAL ADDRESS]**
 
 ---
@@ -74,7 +74,6 @@ Email: **[PRIVACY OR SUPPORT EMAIL]**
 |---|---|
 | Effective date | The day it is published |
 | Developer name | The same name as the Google Play listing |
-| Email | One that someone reads. A dedicated address is better than a personal one, because it will be public. |
 | How long emails are kept | Choose a period you will really follow |
 | Postal address | Ask the lawyer |
 
@@ -120,7 +119,7 @@ From the [User Data policy](https://support.google.com/googleplay/android-develo
 |---|---|
 | Needed even if the app handles no personal data | This draft |
 | Titled as a privacy policy, naming the app or developer | Done |
-| A contact for privacy questions | **Blank** |
+| A contact for privacy questions | Done: `support.bopbop@gmail.com` |
 | Data types, sharing, security, keeping and deleting | Done |
 | A public web page, open in every country, not a PDF, not editable by visitors | **You need to host it** |
 | Also available in the app, as a link or as text | Done, with the blanks still showing. The full text opens from Settings and Profile, and works offline. |

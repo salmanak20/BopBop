@@ -5,7 +5,7 @@
 /// the app marks the policy as a draft.
 const _date = '[DATE]';
 const _developer = '[DEVELOPER NAME]';
-const _email = '[PRIVACY OR SUPPORT EMAIL]';
+const _email = 'support.bopbop@gmail.com';
 const _emailsKept = '[PERIOD]';
 const _address = '[POSTAL ADDRESS]';
 
@@ -17,8 +17,8 @@ bool get privacyPolicyIsDraft => [
   _address,
 ].any((value) => value.startsWith('['));
 
-/// Null until the owner fills in the address above.
-const supportEmail = _email == '[PRIVACY OR SUPPORT EMAIL]' ? null : _email;
+/// Shown on the Settings screen.
+const supportEmail = _email;
 
 const privacyPolicyDate = 'Effective date: $_date';
 

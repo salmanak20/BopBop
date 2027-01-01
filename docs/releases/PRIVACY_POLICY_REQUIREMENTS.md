@@ -36,13 +36,13 @@ From the [User Data policy](https://support.google.com/googleplay/android-develo
 | Link in Play Console, and the policy or a link inside the app | In the app: done. Play Console: **owner** |
 | Clearly labelled as a privacy policy | Done |
 | Names the app or the developer shown in the listing | App: done. Developer: **owner** |
-| A privacy contact | **Owner** |
+| A privacy contact | `support.bopbop@gmail.com`, approved on 2027-01-01 |
 | Which data is used, how, and with whom it is shared | Drafted from the facts above |
 | Safe handling, retention and deletion | Drafted; the retention period for emails is the **owner's** decision |
 
 ## Needs the owner
 
-Developer name, privacy email, postal address if required, effective date, how long support emails are kept, and where the page is published. The blanks are at the top of [privacy_policy.dart](../../lib/features/privacy/privacy_policy.dart). The email there also fills the Support line in Settings.
+Developer name, postal address if required, effective date, how long support emails are kept, and where the page is published. The blanks are at the top of [privacy_policy.dart](../../lib/features/privacy/privacy_policy.dart). The approved email there also fills the Support line in Settings.
 
 ## Needs legal review
 

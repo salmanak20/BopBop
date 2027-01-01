@@ -2,7 +2,7 @@
 
 **Status: nothing has been entered in Play Console.** Do the steps in order. "Owner" marks what only you can supply. Google's pages were read on 2026-12-31, and the main ones again in Phase 9; read them again before submitting.
 
-Decisions are in the [owner's list](PHASE_9_OWNER_ACTIONS.md).
+Decisions are in the [owner's list](PHASE_10_OWNER_ACTIONS.md). Where things stand is in the [release checklist](PHASE_10_RELEASE_CHECKLIST.md).
 
 ## Mandatory or conditional
 
@@ -11,7 +11,7 @@ Decisions are in the [owner's list](PHASE_9_OWNER_ACTIONS.md).
 | Requirement | Internal test | Closed test and production | BopBop |
 |---|---|---|---|
 | Developer account with checked identity | Always | Always | **Missing** |
-| [Name, package name, contact email, terms](https://support.google.com/googleplay/android-developer/answer/9859152) to create the app | Always | Always | Email and approvals **missing** |
+| [Name, package name, contact email, terms](https://support.google.com/googleplay/android-developer/answer/9859152) to create the app | Always | Always | ID, version and email approved. Terms **open**. |
 | Signed bundle, [target API 36](https://support.google.com/googleplay/android-developer/answer/11926878) | Always | Always | API 36 done; signature **missing** |
 | [Privacy policy](https://support.google.com/googleplay/android-developer/answer/9859455): web page, and link or text in the app | Google's testing page does not mention it | Always, even without any data | In the app, as a draft. Web page **missing**. |
 | Ads, target audience, content rating | Google's testing page allows a test before app setup is complete | Always | Answers prepared |
@@ -47,8 +47,8 @@ Google also asks for [app package names to be registered](https://developer.andr
 ## 1. Create the app
 
 - [ ] App name: BopBop. Language: English (United States). Game. Free.
-- [ ] Package name, asked **here** and then permanent: `com.salmanak20.bopbop`
-- [ ] Contact email for players, asked **here** and public: **missing (owner)**
+- [ ] Package name, asked **here** and then permanent: `com.salmanak20.bopbop` (approved)
+- [ ] Contact email for players, asked **here** and public: `support.bopbop@gmail.com` (approved)
 - [ ] Accept the program policies, US export laws and Play App Signing terms (**owner** reads them)
 
 ## 2. Internal testing
@@ -89,7 +89,7 @@ Hi! You are invited to try BopBop, a set of four short comedy games, before it i
 3. Play each game once alone and once with someone else. Use made-up names.
 
 It needs no internet, account or permission. The privacy policy in the app is still a draft, with blanks.
-Please send feedback by [DATE] to [CONTACT CHOSEN BY THE OWNER].
+Please send feedback by [DATE] to support.bopbop@gmail.com.
 To stop, open the link again, choose to leave the test, and uninstall the app.
 ```
 
@@ -97,7 +97,7 @@ If a tester is under 18, ask a parent or guardian first.
 
 ### Feedback form
 
-Google describes private feedback through Google Play only for closed and open tests. Use the address entered on the **Testers** tab.
+Google describes private feedback through Google Play only for closed and open tests. Enter `support.bopbop@gmail.com` as the feedback address on the **Testers** tab.
 
 ```text
 Phone and Android version:
@@ -133,7 +133,7 @@ Ask for no names, ages or answers typed by children. Screenshots should show mad
 | Other declarations shown, such as government, financial, health and advertising ID | The app has none of these. It does not use the advertising ID. | Owner confirms |
 | Store listing | [Draft](STORE_LISTING_DRAFT.md) and [graphics](store-assets/README.md) | Owner approves |
 | Category | Games > Casual | Owner |
-| Contact email | **Missing** | Owner |
+| Contact email | `support.bopbop@gmail.com` | Approved |
 
 ## 4. Closed testing
 
